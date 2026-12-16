@@ -157,9 +157,12 @@ ${join(keys.slice(1),(key,i) => `        <a class="edition" href="${art}${key}.w
 function reading(c, root, support) {
   const ids = support ? ['photos', 'seals', 'pro'] : ['photos','storage','backup','purchases','website','contact'];
   const items = support ? c.topics : c.policy;
+  const answer = content => Array.isArray(content)
+    ? `<dl class="plan-details">${join(content, ([label, text]) => `<dt>${label}</dt><dd>${text}</dd>`)}</dl>`
+    : `<p>${content}</p>`;
   const topic = (group,i) => `<section id="${ids[i]}">
         <h2>${group[0]}</h2>
-        ${join(group[1], ([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`)}
+        ${join(group[1], ([q,a])=>`<details class="faq"><summary>${q}</summary>${answer(a)}</details>`)}
         ${i===2 ? `<div class="links">${link('https://support.apple.com/108096',c.restore)} ${link('https://support.apple.com/118223',c.refund)}</div>` : ''}
       </section>`;
   const policy = (group,i) => `<section id="${ids[i]}">

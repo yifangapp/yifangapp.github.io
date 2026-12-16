@@ -39,7 +39,17 @@ for (const [dir, language] of Object.entries(locales)) {
       for (const p of prints) resource(p.photo,file);
     } else {
       assert.ok(html.includes('mailto:yifangyin.support@proton.me'));
-      if (page === 'support.html') assert.equal(html.match(/class="faq"/g)?.length,10);
+      if (page === 'support.html') {
+        assert.equal(html.match(/class="faq"/g)?.length,10);
+        const comparison = html.match(/<dl class="plan-details">([\s\S]*?)<\/dl>/)?.[1];
+        assert.ok(comparison, file);
+        const parts = [...comparison.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>/g)];
+        assert.equal(parts.length, 4, file);
+        assert.deepEqual(parts[0][2].match(/\d+/g).sort(), ['1', '10', '1080', '3', '5', '6'], file);
+        for (const [i, terms] of [['PNG'], ['Pro', '2160'], ['2–9', '2048', 'PNG'], ['Pro']].entries()) {
+          for (const term of terms) assert.ok(parts[i][0].includes(term), file + ' · ' + term);
+        }
+      }
     }
   }
 }

@@ -261,6 +261,11 @@ article section:target h2 {color:var(--red)}
 .faq[open] summary::after {background-size:100% 1.5px,0 0}
 .faq[open] summary {color:var(--red)}
 .faq p {margin:0;padding:0 26px 26px 0}
+.plan-details {margin:0;padding-bottom:24px}
+.plan-details dt {font-weight:600;color:var(--ink)}
+.plan-details dd {margin:4px 0 0;color:#514f47;line-height:1.8}
+.plan-details dd+dt {margin-top:16px}
+.plan-details dt:last-of-type {border-top:1px solid var(--rule);padding-top:16px}
 .links {gap:8px 26px;flex-wrap:wrap;margin-top:18px}
 .links a {padding-block:6px}
 .copy {gap:6px;min-height:44px;font-size:15px;color:var(--muted)}

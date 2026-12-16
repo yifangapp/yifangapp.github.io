@@ -22,8 +22,8 @@ export const en = {
   sealTitle: "What would you sign with?", sealText: "A name you grew up with. The sound of wind in the pines. Choose the characters or the feeling, then see how the strokes fit together in red ink. Carved on your device. No account needed.",
   stamps: ["Fresh Breeze", "Listening to the Pines", "South Window"],
   features: "Free & Pro", plans: "Keep your first seal", free: "Free", pro: "Yifang Pro",
-  freeText: "Make a seal card and sign photos. Keep three seals and one signature style. Preview every layout and export six English or five Chinese layouts at standard resolution.",
-  proText: "Keep unlimited seals, try more shapes and inks, and save multiple signature styles. One purchase includes all ten layouts in each studio and high-resolution export.",
+  freeText: "Carve a square seal, make a seal card and sign your photos. Keep up to three seals and one signature style. Preview all templates and export the free ones as PNGs.",
+  proText: "One purchase covers both studios, with no subscription. Keep unlimited seals, choose more shapes and inks, save more signature styles and export every current template in high resolution.",
   more: "Compare features", ios: "For iPhone · iOS 17 or later",
   help: "Support", helpIntro: "Find a draft, save a print, or get help with a purchase.",
   helpLabel: "Help by topic", mailHeading: "Still need help?", email: "Email support", copy: "Copy address", copied: "Copied", copyFail: "Select the email address to copy it.",
@@ -41,7 +41,12 @@ export const en = {
       ["How do I take seals to a new iPhone?", "Before changing devices, open Settings → Seal backup and export the backup to a private location in Files. On the new device, choose Import from Files and select your seals. This unencrypted JSON file contains seal details only. Export finished prints separately."]
     ]],
     ["Yifang Pro", [
-      ["Which features are free?", "Try all 10 templates in each studio. Five Chinese and six English layouts include standard PNG export at 1080 px on the short side. Save three seals and one signature style. Pro is a one-time purchase for both studios, including all layouts, 2160 px export, more styles and unlimited seals."],
+      ["What’s free, and what does Pro add?", [
+        ["Free", "Carve square seals in cinnabar red, make seal cards and sign photos. Keep up to 3 seals and 1 signature style. Preview and save drafts with all 10 templates in each studio. Export 6 English and 5 Chinese templates as PNGs at 1080 px on the short side."],
+        ["Yifang Pro", "Pay once for both studios. There’s no subscription. Keep unlimited seals, carve round and oval seals, choose more inks and save multiple signature styles. Export every current template as shown, including both views of the hanging scroll. High-resolution exports are 2160 px on the short side."],
+        ["More Pro tools in the Chinese studio", "Use extra papers, album pages, hanging scrolls, large titles and built-in motto seals. Export a framed wall view or a batch of 2–9 photos. You can also save a seal as a transparent 2048 px PNG to use in other apps."],
+        ["More templates", "We plan to add more templates in future updates. Check the template gallery to see which designs you can export for free and which require Pro."]
+      ]],
       ["How do I restore Pro?", "Sign in to the App Store with the Apple Account you used to buy Pro. In Yifang, open Settings and choose Restore Purchases. If Pro is already active, you’re all set. Restoring purchases does not transfer local drafts, styles or seals."],
       ["What if the price or purchase is missing?", "Check your connection and retry loading the price. If Apple already charged you, try Restore Purchases before buying again. You can continue using the free tools while the store is unavailable."]
     ]]
@@ -84,8 +89,8 @@ export const zh = {
   sealTitle: "想在印上刻什么？", sealText: "可以是用了很多年的名字，也可以是「听松」二字。选好印文，看看笔画怎样在方寸间相让，再试试朱文和白文。刻印在本机完成，无需注册。",
   stamps: ["清风", "听松", "南窗"],
   features: "免费与 Pro", plans: "从第一方印开始", free: "免费版", pro: "一方印 Pro",
-  freeText: "免费刻印、制作印蜕卡、给照片落款。印匣可存 3 方印，另可存 1 套常用款。装裱均可预览，中文 5 款、英文 6 款可标准导出。",
-  proText: "印匣不限数量，另有圆印、椭圆印、更多印色和多套常用款。一次购买，含中英文工作台各 10 款装裱原款导出和高清导出。",
+  freeText: "刻一枚朱砂方印，做成印蜕卡，或给照片落款。印匣可存 3 方印，另可存 1 套常用款。所有模板都能试排，免费款可导出标准 PNG。",
+  proText: "一次购买，中英文工作台共用，无需订阅。印匣不限数量，可选更多印形和印色，保存多套常用款，按原样高清导出当前全部模板。",
   more: "查看权益详情", ios: "适用于搭载 iOS 17 或更高版本的 iPhone",
   help: "技术支持", helpIntro: "找回草稿、保存作品，或了解如何恢复购买。",
   helpLabel: "按主题查找", mailHeading: "还需要帮助？", email: "写邮件", copy: "复制邮箱", copied: "已复制", copyFail: "请选中邮箱地址后复制。",
@@ -103,7 +108,12 @@ export const zh = {
       ["换手机前，怎样带走印匣？", "在「设置 → 印匣备份」导出备份，存到「文件」里的安全位置。在新设备上从「文件」导入，勾选需要的印章。备份是未加密的 JSON 文件，只包含印匣相关信息。作品请另行导出。"]
     ]],
     ["一方印 Pro", [
-      ["免费版和 Pro 有什么区别？", "中英文工作台各有 10 款可试排。中文 5 款、英文 6 款可免费导出短边 1080 像素的 PNG。可存 3 方印和 1 套常用款。Pro 一次买断，中英文共用，解锁全部模板原款导出、短边 2160 像素、多套常用款和不限数量的印匣。"],
+      ["免费版能做什么？Pro 多了什么？", [
+        ["免费版", "可以刻朱砂方印、制作印蜕卡、给照片落款，保存 3 方印和 1 套常用款。中英文工作台目前各有 10 款模板，都能试排、存草稿。中文 5 款、英文 6 款可免费按原样导出 PNG，短边 1080 像素。"],
+        ["一方印 Pro", "一次购买，中英文工作台共用，无需订阅。印匣不限数量，可刻圆印、椭圆印，选用更多印色，保存多套常用款。当前全部模板都能按原样导出，英文挂轴可选两种展示方式。高清导出的短边为 2160 像素。"],
+        ["中文工作台的更多 Pro 功能", "装裱时可选仿古宣、洒金笺等纸张，使用册页、立轴、大标题和内置闲章。还能导出挂墙效果图，一次导出 2–9 张照片，或将印章单独存为 2048 像素的透明底 PNG。"],
+        ["以后还会有新模板吗？", "我们计划在后续版本中陆续推出更多装裱模板。哪些款式可以免费导出、哪些需要 Pro，都能在模板库里查看。"]
+      ]],
       ["买过 Pro，怎样恢复？", "使用购买时的 Apple 账号登录 App Store，在一方印的「设置」中点「恢复购买」。若已显示解锁，无需重复操作。恢复购买只恢复 Pro 权益，草稿、常用款和印章仍保存在原设备。"],
       ["加载不到价格或付款后没有解锁怎么办？", "请检查网络后重新加载价格。若 Apple 已扣款，请先尝试「恢复购买」，避免重复购买。商店暂时不可用时仍能使用免费功能。"]
     ]]
@@ -146,8 +156,8 @@ export const tw = {
   sealTitle: "想在印上刻什麼？", sealText: "可以是用了很多年的名字，也可以是「聽松」二字。選好印文，看看筆畫怎樣在方寸間相讓，再試試朱文和白文。刻印在本機完成，無須註冊。",
   stamps: ["清風", "聽松", "南窗"],
   features: "免費與 Pro", plans: "從第一方印開始", free: "免費版", pro: "一方印 Pro",
-  freeText: "免費刻印、製作印蛻卡、替照片落款。印匣可存 3 方印，另可存 1 套常用款。裝裱均可預覽，中文 5 款、英文 6 款可標準匯出。",
-  proText: "印匣不限數量，另有圓印、橢圓印、更多印色和多套常用款。一次購買，含中英文工作臺各 10 款裝裱原款匯出和高畫質匯出。",
+  freeText: "刻一枚朱砂方印，做成印蛻卡，或替照片落款。印匣可存 3 方印，另可存 1 套常用款。所有範本都能試排，免費款可匯出標準 PNG。",
+  proText: "一次購買，中英文工作臺共用，無須訂閱。印匣不限數量，可選更多印形和印色，儲存多套常用款，所有現有範本都能依原樣匯出高畫質作品。",
   more: "查看權益詳情", ios: "適用於搭載 iOS 17 或以上版本的 iPhone",
   help: "技術支援", helpIntro: "找回草稿、儲存作品，或瞭解如何回復購買項目。",
   helpLabel: "依主題尋找", mailHeading: "還需要協助嗎？", email: "寫信聯絡", copy: "複製信箱", copied: "已複製", copyFail: "請選取電子郵件地址後複製。",
@@ -165,7 +175,12 @@ export const tw = {
       ["換手機前，怎樣帶走印匣？", "在「設定 → 印匣備份」匯出備份，存到「檔案」裡的安全位置。在新裝置上從「檔案」匯入，勾選需要的印章。備份是未加密的 JSON 檔案，只包含印匣相關資訊。作品請另行匯出。"]
     ]],
     ["一方印 Pro", [
-      ["免費版和 Pro 有什麼區別？", "中英文工作臺各有 10 款可試排。中文 5 款、英文 6 款可免費匯出短邊 1080 像素的 PNG。可存 3 方印和 1 套常用款。Pro 一次買斷，中英文共用，解鎖所有範本原款匯出、短邊 2160 像素、多套常用款和不限數量的印匣。"],
+      ["免費版有哪些功能？Pro 多了什麼？", [
+        ["免費版", "可以刻朱砂方印、製作印蛻卡、替照片落款，儲存 3 方印和 1 套常用款。中英文工作臺目前各有 10 款範本，都能試排、儲存草稿。中文 5 款、英文 6 款可免費依原樣匯出 PNG，短邊 1080 像素。"],
+        ["一方印 Pro", "一次購買，中英文工作臺共用，無須訂閱。印匣不限數量，可刻圓印、橢圓印，選用更多印色，儲存多套常用款。所有現有範本都能依原樣匯出，英文掛軸可選兩種展示方式。高畫質匯出的短邊為 2160 像素。"],
+        ["中文工作臺的其他 Pro 功能", "裝裱時可選仿古宣、灑金箋等紙張，使用冊頁、立軸、大標題和內建閒章。還能匯出掛牆效果圖，一次匯出 2–9 張照片，或將印章單獨存成 2048 像素的透明背景 PNG。"],
+        ["以後還會有新範本嗎？", "我們計畫在後續版本中陸續推出更多裝裱範本。哪些款式可以免費匯出、哪些需要 Pro，都能在範本庫裡查看。"]
+      ]],
       ["買過 Pro，怎樣回復？", "使用購買時的 Apple 帳號登入 App Store，在一方印的「設定」中點「回復購買項目」。若已顯示解鎖，無需重複操作。回復購買項目只回復 Pro 權益，草稿、常用款和印章仍儲存在原裝置。"],
       ["載入不到價格或付款後沒有解鎖怎麼辦？", "請檢查網路後重新載入價格。若 Apple 已扣款，請先嘗試「回復購買項目」，避免重複購買。商店暫時無法使用時仍能使用免費功能。"]
     ]]

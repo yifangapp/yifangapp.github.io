@@ -1,13 +1,13 @@
 export const en = {
   lang: "en", name: "Yifang", switch: "English",
   nav: ["Overview", "Support", "Privacy"], privacy: "Privacy policy", menu: "Menu", languages: "Language", skip: "Skip to content", top: "Back to top",
-  title: "Yifang — Photo Frames & Seals for iPhone",
-  desc: "Frame a photo on paper, add a caption, and sign it with a Chinese seal. Explore digital prints made in Yifang for iPhone.",
-  eyebrow: "Photo frames & seals", heading: ["A quiet frame for", "everyday moments."],
-  intro: "Give your photos the texture of paper, a few words of your own, and the finishing touch of a red seal.",
+  title: "Yifang — Chinese Seals for iPhone",
+  desc: "Carve your Chinese name or choose an art name by meaning. Sign photos with your own red seal, then keep it for the next print. No account needed.",
+  eyebrow: "Chinese seals for iPhone", heading: ["A seal of", "your own."],
+  intro: "Carve a name in Chinese characters or choose one by meaning. Press your seal onto a photo, then keep it for the next story.",
   cta: "Explore the gallery", soon: "Coming soon to iPhone",
   gallery: "The gallery", galleryHint: "Select a print to see the original photo.",
-  galleryNote: "Made in Yifang with the app’s sample images. Some scenes and paper textures are AI-generated.",
+  galleryNote: "Made in Yifang with sample photos. Some scenes and paper textures are AI-generated. All layouts are open to preview. Some require Pro to export as shown.",
   previous: "Previous print", next: "Next print", enlarge: "View and compare", close: "Close comparison",
   before: "Photo", after: "Print", slider: "Reveal the original photo", compareHelp: "Drag the divider or choose a view.",
   prints: {
@@ -19,11 +19,11 @@ export const en = {
     octagon: ["Octagonal Window", "First snow", "A snow-covered pagoda in an eight-sided frame."],
     temple: ["Hanging Scroll", "A pagoda in winter", "A pagoda among snowy bamboo, mounted on a hanging silk scroll."]
   },
-  sealTitle: "A seal of your own", sealText: "Pick a seal by its meaning in the English studio. Switch to the Chinese studio to carve a name or a phrase in Chinese characters.",
+  sealTitle: "What would you sign with?", sealText: "A name you grew up with. The sound of wind in the pines. Choose the characters or the feeling, then see how the strokes fit together in red ink. Carved on your device. No account needed.",
   stamps: ["Fresh Breeze", "Listening to the Pines", "South Window"],
-  features: "Free & Pro", plans: "Start with a photo", free: "Free", pro: "Yifang Pro",
-  freeText: "Try all 10 layouts in each studio. Export standard PNGs in six English or five Chinese layouts, and keep up to three seals.",
-  proText: "One purchase unlocks all layouts in both studios, higher resolution, more signature styles and unlimited seal storage.",
+  features: "Free & Pro", plans: "Keep your first seal", free: "Free", pro: "Yifang Pro",
+  freeText: "Make a seal card and sign photos. Keep three seals and one signature style. Preview every layout and export six English or five Chinese layouts at standard resolution.",
+  proText: "Keep unlimited seals, try more shapes and inks, and save multiple signature styles. One purchase includes all ten layouts in each studio and high-resolution export.",
   more: "Compare features", ios: "For iPhone · iOS 17 or later",
   help: "Support", helpIntro: "Find a draft, save a print, or get help with a purchase.",
   helpLabel: "Help by topic", mailHeading: "Still need help?", email: "Email support", copy: "Copy address", copied: "Copied", copyFail: "Select the email address to copy it.",
@@ -36,7 +36,7 @@ export const en = {
       ["Will the note on the back be shared?", "In the English studio, Front only is the default. Choose Front + back to export two separate images. Check both before sharing."]
     ]],
     ["Seals & drafts", [
-      ["How can I make a personal seal?", "Choose Simplified or Traditional Chinese in Settings → Language. Enter a Chinese name or phrase in the carving tool and save it to the seal box. If a character is missing, try a different character or send us the missing one."],
+      ["How do I make a seal and use it again?", "Tap Create my seal. Use Chinese characters lets you enter a Chinese name. If a character is missing, try another or tell us which one. Choose by meaning offers art names with English explanations. After carving, sign a photo or make a seal card. Tap Use my seal on the home screen for your default seal. Open Create my seal to see the full collection."],
       ["Where did my draft go?", "Open Drafts in the studio where you created it. Settings → On this device shows drafts from both studios. Keep the app installed while troubleshooting. Drafts live on this device."],
       ["How do I take seals to a new iPhone?", "Before changing devices, open Settings → Seal backup and export the backup to a private location in Files. On the new device, choose Import from Files and select your seals. This unencrypted JSON file contains seal details only. Export finished prints separately."]
     ]],
@@ -63,13 +63,13 @@ export const en = {
 export const zh = {
   lang: "zh-Hans", name: "一方印", switch: "简体中文",
   nav: ["首页", "技术支持", "隐私政策"], privacy: "隐私政策", menu: "菜单", languages: "切换语言", skip: "跳至正文", top: "回到顶部",
-  title: "一方印 Yifang · 为照片题字、装裱、钤印",
-  desc: "在 iPhone 上为照片挑一张纸，题一句话，刻一方自己的印。看看一张寻常照片，如何成为一幅小画。",
-  eyebrow: "照片装裱与刻印", heading: ["给寻常日子，", "留一方天地。"],
-  intro: "选一张照片，题几行字，落一方朱印。把窗前的光、旅途的风景，收进一幅小画里。",
+  title: "一方印 Yifang · 刻姓名章，给照片题字、装裱",
+  desc: "在 iPhone 上刻姓名章、取雅号，把自己的印盖在照片上。印匣留住这方印，下次换张照片接着用。",
+  eyebrow: "姓名章与照片落款", heading: ["刻一方印，", "给生活落款。"],
+  intro: "刻下自己的姓名，或从山水草木间挑一个雅号。今天盖在窗前的一杯茶旁，明天落在远行的照片上。",
   cta: "看作品", soon: "即将登陆 iPhone",
   gallery: "一方小画", galleryHint: "点开作品，拖动分界线，对照原照与成品。",
-  galleryNote: "作品由一方印使用内置样片制作。部分场景与纸纹由 AI 生成。",
+  galleryNote: "作品由一方印使用内置样片制作。部分场景与纸纹由 AI 生成。所有装裱均可预览，部分款式按原样导出需要 Pro。",
   previous: "上一幅", next: "下一幅", enlarge: "放大并对照", close: "关闭对照",
   before: "原照", after: "成品", slider: "调节原照显示范围", compareHelp: "拖动分界线，或点选原照和成品。",
   prints: {
@@ -81,11 +81,11 @@ export const zh = {
     octagon: ["八角窗", "初雪", "八角回纹窗里的雪塔与竹林。"],
     temple: ["立轴", "雪林古塔", "雪中竹林与古塔，裱成悬挂的立轴。"]
   },
-  sealTitle: "刻一方自己的印", sealText: "刻下姓名，也可以挑两个喜欢的字。中文工作台可自选章法，英文工作台可按释义选印。",
+  sealTitle: "想在印上刻什么？", sealText: "可以是用了很多年的名字，也可以是「听松」二字。选好印文，看看笔画怎样在方寸间相让，再试试朱文和白文。刻印在本机完成，无需注册。",
   stamps: ["清风", "听松", "南窗"],
-  features: "免费与 Pro", plans: "从一张照片开始", free: "免费版", pro: "一方印 Pro",
-  freeText: "中英文工作台各有 10 款可试排。中文 5 款、英文 6 款可免费导出标准 PNG，印匣可存 3 方印。",
-  proText: "一次购买，中英文工作台共用。解锁全部模板原款导出、超清画质、多套常用款和不限数量的印匣。",
+  features: "免费与 Pro", plans: "从第一方印开始", free: "免费版", pro: "一方印 Pro",
+  freeText: "免费刻印、制作印蜕卡、给照片落款。印匣可存 3 方印，另可存 1 套常用款。装裱均可预览，中文 5 款、英文 6 款可标准导出。",
+  proText: "印匣不限数量，另有圆印、椭圆印、更多印色和多套常用款。一次购买，含中英文工作台各 10 款装裱原款导出和高清导出。",
   more: "查看权益详情", ios: "适用于搭载 iOS 17 或更高版本的 iPhone",
   help: "技术支持", helpIntro: "找回草稿、保存作品，或了解如何恢复购买。",
   helpLabel: "按主题查找", mailHeading: "还需要帮助？", email: "写邮件", copy: "复制邮箱", copied: "已复制", copyFail: "请选中邮箱地址后复制。",
@@ -98,7 +98,7 @@ export const zh = {
       ["背面的短笺会一起分享吗？", "英文工作台默认只导出正面（Front only）。选择 Front + back 才会生成正反两张独立图片。分享前请核对所选图片。"]
     ]],
     ["刻印与草稿", [
-      ["怎样刻姓名印？生僻字刻不出来怎么办？", "在中文工作台点「刻一方印」，输入姓名或短句，选择章法后存入印匣。若字库暂未收录某个字，可以先换一个字，或来信告诉我们缺少的单字。"],
+      ["怎样刻印，下次怎么再用？", "点「刻一方印」，输入中文姓名或取雅号，选好章法后刻印。若有缺字，可换字或来信告诉我们缺少的单字。存入印匣后，首页点「选图落款」复用常用印。若有未完成的作品，点「新建」再选照片。英文界面可直接点 Create my seal 输入汉字或按含义选印。"],
       ["以前的草稿在哪里？", "回到创作时使用的工作台，打开「草稿」。在「设置 → 本机存储与草稿」可查看中英文全部草稿。草稿保存在本机，排查时请保留 App。"],
       ["换手机前，怎样带走印匣？", "在「设置 → 印匣备份」导出备份，存到「文件」里的安全位置。在新设备上从「文件」导入，勾选需要的印章。备份是未加密的 JSON 文件，只包含印匣相关信息。作品请另行导出。"]
     ]],
@@ -125,13 +125,13 @@ export const zh = {
 export const tw = {
   lang: "zh-Hant", name: "一方印", switch: "繁體中文",
   nav: ["首頁", "技術支援", "隱私權政策"], privacy: "隱私權政策", menu: "選單", languages: "切換語言", skip: "跳至正文", top: "回到頂端",
-  title: "一方印 Yifang · 替照片題字、裝裱、鈐印",
-  desc: "在 iPhone 上為照片挑一張紙，題一句話，刻一方自己的印。看看一張尋常照片，如何成為一幅小畫。",
-  eyebrow: "照片裝裱與刻印", heading: ["給尋常日子，", "留一方天地。"],
-  intro: "選一張照片，題幾行字，落一方朱印。把窗前的光、旅途的風景，收進一幅小畫裡。",
+  title: "一方印 Yifang · 刻姓名章，替照片題字、裝裱",
+  desc: "在 iPhone 上刻姓名章、取雅號，把自己的印蓋在照片上。印匣留住這方印，下次換張照片接著用。",
+  eyebrow: "姓名章與照片落款", heading: ["刻一方印，", "替生活落款。"],
+  intro: "刻下自己的姓名，或從山水草木間挑一個雅號。今天蓋在窗前的一杯茶旁，明天落在遠行的照片上。",
   cta: "看作品", soon: "即將登陸 iPhone",
   gallery: "一方小畫", galleryHint: "點開作品，拖曳分界線，對照原照與成品。",
-  galleryNote: "作品由一方印使用內建範例照片製作。部分場景與紙紋由 AI 生成。",
+  galleryNote: "作品由一方印使用內建範例照片製作。部分場景與紙紋由 AI 生成。所有裝裱均可預覽，部分款式依原樣匯出需要 Pro。",
   previous: "上一幅", next: "下一幅", enlarge: "放大並對照", close: "關閉對照",
   before: "原照", after: "成品", slider: "調整原照顯示範圍", compareHelp: "拖曳分界線，或點選原照和成品。",
   prints: {
@@ -143,11 +143,11 @@ export const tw = {
     octagon: ["八角窗", "初雪", "八角迴紋窗裡的雪塔與竹林。"],
     temple: ["立軸", "雪林古塔", "雪中竹林與古塔，裱成懸掛的立軸。"]
   },
-  sealTitle: "刻一方自己的印", sealText: "刻下姓名，也可以挑兩個喜歡的字。中文工作臺可自選章法，英文工作臺可依釋義選印。",
+  sealTitle: "想在印上刻什麼？", sealText: "可以是用了很多年的名字，也可以是「聽松」二字。選好印文，看看筆畫怎樣在方寸間相讓，再試試朱文和白文。刻印在本機完成，無須註冊。",
   stamps: ["清風", "聽松", "南窗"],
-  features: "免費與 Pro", plans: "從一張照片開始", free: "免費版", pro: "一方印 Pro",
-  freeText: "中英文工作臺各有 10 款可試排。中文 5 款、英文 6 款可免費匯出標準 PNG，印匣可存 3 方印。",
-  proText: "一次購買，中英文工作臺共用。解鎖所有範本原款匯出、高畫質、多套常用款和不限數量的印匣。",
+  features: "免費與 Pro", plans: "從第一方印開始", free: "免費版", pro: "一方印 Pro",
+  freeText: "免費刻印、製作印蛻卡、替照片落款。印匣可存 3 方印，另可存 1 套常用款。裝裱均可預覽，中文 5 款、英文 6 款可標準匯出。",
+  proText: "印匣不限數量，另有圓印、橢圓印、更多印色和多套常用款。一次購買，含中英文工作臺各 10 款裝裱原款匯出和高畫質匯出。",
   more: "查看權益詳情", ios: "適用於搭載 iOS 17 或以上版本的 iPhone",
   help: "技術支援", helpIntro: "找回草稿、儲存作品，或瞭解如何回復購買項目。",
   helpLabel: "依主題尋找", mailHeading: "還需要協助嗎？", email: "寫信聯絡", copy: "複製信箱", copied: "已複製", copyFail: "請選取電子郵件地址後複製。",
@@ -160,7 +160,7 @@ export const tw = {
       ["背面的短箋會一起分享嗎？", "英文工作臺預設只匯出正面（Front only）。選擇 Front + back 才會產生正反兩張獨立圖片。分享前請核對所選圖片。"]
     ]],
     ["刻印與草稿", [
-      ["怎樣刻姓名印？生僻字刻不出來怎麼辦？", "在中文工作臺點「刻一方印」，輸入姓名或短句，選擇章法後存入印匣。若字庫暫未收錄某個字，可以先換一個字，或來信告訴我們缺少的單字。"],
+      ["怎樣刻印，下次怎麼再用？", "點「刻一方印」，輸入中文姓名或取雅號，選好章法後刻印。若有缺字，可換字或來信告訴我們缺少的單字。存入印匣後，首頁點「選圖落款」重複使用常用印。若有未完成的作品，點「新建」再選照片。英文介面可直接點 Create my seal 輸入漢字或依含義選印。"],
       ["以前的草稿在哪裡？", "回到創作時使用的工作臺，打開「草稿」。在「設定 → 儲存空間與草稿」可查看中英文全部草稿。草稿儲存在本機，排查時請保留 App。"],
       ["換手機前，怎樣帶走印匣？", "在「設定 → 印匣備份」匯出備份，存到「檔案」裡的安全位置。在新裝置上從「檔案」匯入，勾選需要的印章。備份是未加密的 JSON 檔案，只包含印匣相關資訊。作品請另行匯出。"]
     ]],

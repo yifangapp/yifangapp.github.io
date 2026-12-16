@@ -1,0 +1,52 @@
+/* 一方印官网：宣纸底、墨色字、朱红点缀。只用系统字体，不引外部资源（不追踪、国内也打得开） */
+:root {
+  --paper: #F3EEE4;
+  --card: #F8F5EE;
+  --ink: #26231E;
+  --ink2: #5E574C;
+  --line: #DED6C7;
+  --zhu: #B02A1E;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --kai: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif SC", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: 17px; line-height: 1.85;
+}
+a { color: var(--zhu); text-decoration: none; border-bottom: 1px solid rgba(176, 42, 30, .3); }
+a:hover { border-bottom-color: var(--zhu); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+header.site { border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); border: 0; font-family: var(--kai); font-size: 21px; letter-spacing: .12em; }
+.brand img { width: 30px; height: 30px; }
+nav a { margin-left: 18px; font-size: 15px; color: var(--ink2); border: 0; }
+nav a:hover, nav a[aria-current] { color: var(--zhu); }
+main { padding: 48px 0 64px; }
+h1 { font-family: var(--kai); font-weight: normal; font-size: 34px; letter-spacing: .08em; margin: 0 0 8px; }
+h2 { font-family: var(--kai); font-weight: normal; font-size: 23px; margin: 44px 0 10px; }
+h3 { font-size: 18px; margin: 28px 0 6px; }
+p, li { color: var(--ink); }
+.lead { font-size: 19px; color: var(--ink2); margin: 0 0 32px; }
+.muted { color: var(--ink2); font-size: 15px; }
+.hero { text-align: center; padding: 40px 0 16px; }
+.hero .seal { width: 112px; height: 112px; margin-bottom: 18px; }
+.hero h1 { font-size: 44px; letter-spacing: .2em; }
+.badge { display: inline-block; margin-top: 12px; padding: 6px 18px; border: 1px solid var(--zhu); color: var(--zhu); border-radius: 999px; font-size: 15px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 40px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.card h3 { margin: 0 0 6px; font-family: var(--kai); font-weight: normal; font-size: 21px; }
+.card p { margin: 0; font-size: 15.5px; color: var(--ink2); line-height: 1.75; }
+.note { background: var(--card); border-left: 3px solid var(--zhu); padding: 14px 20px; border-radius: 0 10px 10px 0; margin: 28px 0; }
+.faq h3 { color: var(--ink); }
+footer.site { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink2); }
+footer.site a { color: var(--ink2); border: 0; margin-right: 16px; }
+footer.site a:hover { color: var(--zhu); }
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  nav a { margin-left: 12px; font-size: 14px; }
+  .hero h1 { font-size: 36px; }
+  h1 { font-size: 28px; }
+}

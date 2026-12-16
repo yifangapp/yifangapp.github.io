@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 840">
+  <defs>
+    <path id="leaf" d="M0 0C14 31 52 64 151 65 79 10 55 8 0 0"/>
+    <g id="twig">
+      <path d="M-6 0Q90-7 203 101 92 0 0 5Z"/>
+      <use href="#leaf" transform="translate(25 6) rotate(32) scale(.95 1.24)"/>
+      <use href="#leaf" transform="translate(58 13) rotate(-28) scale(.88 .94)"/>
+      <use href="#leaf" transform="translate(104 28) rotate(30) scale(1.03 .84)"/>
+      <use href="#leaf" transform="translate(159 63) rotate(-17) scale(1.05 1.12)"/>
+      <use href="#leaf" transform="translate(192 90) rotate(16) scale(.94 .91)"/>
+    </g>
+  </defs>
+  <g transform="translate(685 -35) scale(-1 1)" fill="#44351b">
+    <path d="M0 0L61 0 Q50 213 382 368Q65 252 0 0M0 52Q100 271 61 603Q78 363 0 182"/>
+    <use href="#twig" transform="translate(52 84) rotate(-17) scale(1.32 1)"/>
+    <use href="#twig" transform="translate(156 225) rotate(10) scale(1.2 1.15)"/>
+    <use href="#twig" transform="translate(263 307) rotate(-21) scale(1.2 1.2)"/>
+    <use href="#twig" transform="translate(66 231) rotate(45) scale(.9 1)"/>
+    <use href="#twig" transform="translate(64 366) rotate(63) scale(1.23 1.1)"/>
+    <use href="#twig" transform="translate(59 585) rotate(12) scale(.78 .74)"/>
+  </g>
+</svg>

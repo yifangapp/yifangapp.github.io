@@ -1,0 +1,185 @@
+export const en = {
+  lang: "en", name: "Yifang", switch: "English",
+  nav: ["Overview", "Support", "Privacy"], privacy: "Privacy policy", menu: "Menu", languages: "Language", skip: "Skip to content", top: "Back to top",
+  title: "Yifang — Photo Frames & Seals for iPhone",
+  desc: "Frame a photo on paper, add a caption, and sign it with a Chinese seal. Explore digital prints made in Yifang for iPhone.",
+  eyebrow: "Photo frames & seals", heading: ["A quiet frame for", "everyday moments."],
+  intro: "Give your photos the texture of paper, a few words of your own, and the finishing touch of a red seal.",
+  cta: "Explore the gallery", soon: "Coming soon to iPhone",
+  gallery: "The gallery", galleryHint: "Select a print to see the original photo.",
+  galleryNote: "Made in Yifang with the app’s sample images. Some scenes and paper textures are AI-generated.",
+  previous: "Previous print", next: "Next print", enlarge: "View and compare", close: "Close comparison",
+  before: "Photo", after: "Print", slider: "Reveal the original photo", compareHelp: "Drag the divider or choose a view.",
+  prints: {
+    field: ["Field Note", "The long way home", "Light falling across a misty forest, framed on ivory paper with a red seal."],
+    daybook: ["Daybook", "Before the house wakes", "A sunlit coffee pot on a wooden table beside a short morning note."],
+    moon: ["Moon Gate", "A path through bamboo", "Mossy steps framed by a round window with a vertical Chinese inscription."],
+    winter: ["Major Snow", "Tea at the window", "A cup of tea at a snowy window, with brush lettering and a round seal."],
+    ginkgo: ["Plain Paper", "The first gold of autumn", "Gold ginkgo leaves over a tiled roof with a short inscription in the margin."],
+    octagon: ["Octagonal Window", "First snow", "A snow-covered pagoda in an eight-sided frame."],
+    temple: ["Hanging Scroll", "A pagoda in winter", "A pagoda among snowy bamboo, mounted on a hanging silk scroll."]
+  },
+  sealTitle: "A seal of your own", sealText: "Pick a seal by its meaning in the English studio. Switch to the Chinese studio to carve a name or a phrase in Chinese characters.",
+  stamps: ["Fresh Breeze", "Listening to the Pines", "South Window"],
+  features: "Free & Pro", plans: "Start with a photo", free: "Free", pro: "Yifang Pro",
+  freeText: "Try all 10 layouts in each studio. Export standard PNGs in six English or five Chinese layouts, and keep up to three seals.",
+  proText: "One purchase unlocks all layouts in both studios, higher resolution, more signature styles and unlimited seal storage.",
+  more: "Compare features", ios: "For iPhone · iOS 17 or later",
+  help: "Support", helpIntro: "Find a draft, save a print, or get help with a purchase.",
+  helpLabel: "Help by topic", mailHeading: "Still need help?", email: "Email support", copy: "Copy address", copied: "Copied", copyFail: "Select the email address to copy it.",
+  mailText: "Tell us what happened, which iPhone and iOS version you use, and what you expected. Please leave out passwords, payment details and private photos.",
+  topics: [
+    ["Photos & prints", [
+      ["How do I keep the whole photo in the frame?", "Start with Field Note and choose Fit in the crop controls. Use Postcard for a wide group photo. Moon Gate and Octagonal Window crop the corners by design."],
+      ["Why won’t my photo open?", "Open it in Photos and wait for the full image to load, especially if it’s stored in iCloud. Go back to Yifang and select it again. You can cancel a slow import and keep editing your current print."],
+      ["Why can’t I save to Photos?", "In iOS Settings, allow Yifang to add photos. Check that you have space, then try again. You can also choose Share and save the PNG to Files."],
+      ["Will the note on the back be shared?", "In the English studio, Front only is the default. Choose Front + back to export two separate images. Check both before sharing."]
+    ]],
+    ["Seals & drafts", [
+      ["How can I make a personal seal?", "Choose Simplified or Traditional Chinese in Settings → Language. Enter a Chinese name or phrase in the carving tool and save it to the seal box. If a character is missing, try a different character or send us the missing one."],
+      ["Where did my draft go?", "Open Drafts in the studio where you created it. Settings → On this device shows drafts from both studios. Keep the app installed while troubleshooting. Drafts live on this device."],
+      ["How do I take seals to a new iPhone?", "Before changing devices, open Settings → Seal backup and export the backup to a private location in Files. On the new device, choose Import from Files and select your seals. This unencrypted JSON file contains seal details only. Export finished prints separately."]
+    ]],
+    ["Yifang Pro", [
+      ["Which features are free?", "Try all 10 templates in each studio. Five Chinese and six English layouts include standard PNG export at 1080 px on the short side. Save three seals and one signature style. Pro is a one-time purchase for both studios, including all layouts, 2160 px export, more styles and unlimited seals."],
+      ["How do I restore Pro?", "Sign in to the App Store with the Apple Account you used to buy Pro. In Yifang, open Settings and choose Restore Purchases. If Pro is already active, you’re all set. Restoring purchases does not transfer local drafts, styles or seals."],
+      ["What if the price or purchase is missing?", "Check your connection and retry loading the price. If Apple already charged you, try Restore Purchases before buying again. You can continue using the free tools while the store is unavailable."]
+    ]]
+  ],
+  restore: "Apple’s purchase help", refund: "Request a refund from Apple",
+  date: "Effective December 16, 2026", privacyIntro: "You can use Yifang without an account. Your photos, captions and seals are processed on your device.",
+  contents: "On this page", policy: [
+    ["Photos and access", "This policy covers Yifang for iPhone and this website. The system photo picker gives Yifang the items you choose. Editing, framing and seal rendering happen on the device. We don’t upload your artwork to our servers.", "Saving a print to Photos requests permission to add images. You can change this in iOS Settings. You can also share a print to Files or another app without saving it to Photos."],
+    ["Local data and deletion", "Drafts can include a copy of a chosen photo and its metadata, captions and notes on the back. Seals, signature styles and preferences also stay in the app on this device. Yifang has no account-based cloud sync.", "The app keeps this information on your device until you remove it. Delete individual drafts in Settings → On this device, and remove seals or styles in their collections. Deleting the app removes its local data. Photos, exported files and system backups are managed separately."],
+    ["Sharing and backups", "If you share an image, your chosen app or recipient receives the content you send. Seal backups are unencrypted JSON files that may include names, seal text, carving settings and dates. Choose a private location and delete unwanted copies in Files.", "Depending on your device settings, Apple or another storage provider may handle system backups, photos or files you save there. We can’t recover your local drafts."],
+    ["Payments", "Apple processes payments for Yifang Pro. Yifang uses StoreKit to check purchases and restore access. We don’t receive your payment card details or Apple Account password."],
+    ["Website and analytics", "Yifang has no advertising or analytics SDKs and does not track you across apps. We don’t sell your data. This website uses local fonts and images, with no tracking cookies or analytics scripts.", "GitHub Pages hosts this site. GitHub logs visitors’ IP addresses for security. Following links to Apple, GitHub or another service takes you to that service’s privacy terms."],
+    ["Support and contact", "If you email us, we receive your email address and the content you send. We use it to respond and keep correspondence only as long as needed to handle your request. You can ask us to delete it by emailing us. Please leave out sensitive details.", "We’ll post changes here with a new effective date. For questions about this policy or your data, contact Yifang at the address below."]
+  ],
+  github: "GitHub Privacy Statement", apple: "Apple Privacy Policy", contact: "Contact Yifang",
+  missing: "Page not found", home: "Back to Yifang"
+};
+
+export const zh = {
+  lang: "zh-Hans", name: "一方印", switch: "简体中文",
+  nav: ["首页", "技术支持", "隐私政策"], privacy: "隐私政策", menu: "菜单", languages: "切换语言", skip: "跳至正文", top: "回到顶部",
+  title: "一方印 Yifang · 为照片题字、装裱、钤印",
+  desc: "在 iPhone 上为照片挑一张纸，题一句话，刻一方自己的印。看看一张寻常照片，如何成为一幅小画。",
+  eyebrow: "照片装裱与刻印", heading: ["给寻常日子，", "留一方天地。"],
+  intro: "选一张照片，题几行字，落一方朱印。把窗前的光、旅途的风景，收进一幅小画里。",
+  cta: "看作品", soon: "即将登陆 iPhone",
+  gallery: "一方小画", galleryHint: "点开作品，拖动分界线，对照原照与成品。",
+  galleryNote: "作品由一方印使用内置样片制作。部分场景与纸纹由 AI 生成。",
+  previous: "上一幅", next: "下一幅", enlarge: "放大并对照", close: "关闭对照",
+  before: "原照", after: "成品", slider: "调节原照显示范围", compareHelp: "拖动分界线，或点选原照和成品。",
+  prints: {
+    field: ["旅行素笺", "归途", "暮色中的层层山林，纸边有英文题字和一方朱印。"],
+    daybook: ["日常手记", "清晨第一杯", "晨光落在咖啡壶上，右边留出题写短句的笺格。"],
+    moon: ["月窗", "竹径听雨", "林间石阶隐入圆窗，右下题字钤印。"],
+    winter: ["大雪", "寒窗烹茶", "雪窗前一盏热茶，配手写节气名和圆印。"],
+    ginkgo: ["素笺", "银杏初黄", "金色银杏掩映屋檐，小幅题字落在纸面右下方。"],
+    octagon: ["八角窗", "初雪", "八角回纹窗里的雪塔与竹林。"],
+    temple: ["立轴", "雪林古塔", "雪中竹林与古塔，裱成悬挂的立轴。"]
+  },
+  sealTitle: "刻一方自己的印", sealText: "刻下姓名，也可以挑两个喜欢的字。中文工作台可自选章法，英文工作台可按释义选印。",
+  stamps: ["清风", "听松", "南窗"],
+  features: "免费与 Pro", plans: "从一张照片开始", free: "免费版", pro: "一方印 Pro",
+  freeText: "中英文工作台各有 10 款可试排。中文 5 款、英文 6 款可免费导出标准 PNG，印匣可存 3 方印。",
+  proText: "一次购买，中英文工作台共用。解锁全部模板原款导出、超清画质、多套常用款和不限数量的印匣。",
+  more: "查看权益详情", ios: "适用于搭载 iOS 17 或更高版本的 iPhone",
+  help: "技术支持", helpIntro: "找回草稿、保存作品，或了解如何恢复购买。",
+  helpLabel: "按主题查找", mailHeading: "还需要帮助？", email: "写邮件", copy: "复制邮箱", copied: "已复制", copyFail: "请选中邮箱地址后复制。",
+  mailText: "请简单说明操作步骤、遇到的问题和预期效果，附上 iPhone 型号与 iOS 版本。请勿发送密码、付款信息或私人照片。",
+  topics: [
+    ["照片与导出", [
+      ["怎样保留合照里的每一个人？", "从「素笺」开始，取景时选原比例。横向合影也可试试「横笺」。月窗、八角窗会裁去部分边角，选用前可先看预览。"],
+      ["选了照片却一直打不开，怎么办？", "先到系统「照片」中打开原图，等它加载完成，尤其是只存放在 iCloud 的照片。回到一方印再选一次。等待时也可以取消导入，继续编辑原作。"],
+      ["作品存不到相册怎么办？", "在系统设置中允许一方印添加照片，检查设备可用空间后重试。也可以点「分享」，把 PNG 存到「文件」。"],
+      ["背面的短笺会一起分享吗？", "英文工作台默认只导出正面（Front only）。选择 Front + back 才会生成正反两张独立图片。分享前请核对所选图片。"]
+    ]],
+    ["刻印与草稿", [
+      ["怎样刻姓名印？生僻字刻不出来怎么办？", "在中文工作台点「刻一方印」，输入姓名或短句，选择章法后存入印匣。若字库暂未收录某个字，可以先换一个字，或来信告诉我们缺少的单字。"],
+      ["以前的草稿在哪里？", "回到创作时使用的工作台，打开「草稿」。在「设置 → 本机存储与草稿」可查看中英文全部草稿。草稿保存在本机，排查时请保留 App。"],
+      ["换手机前，怎样带走印匣？", "在「设置 → 印匣备份」导出备份，存到「文件」里的安全位置。在新设备上从「文件」导入，勾选需要的印章。备份是未加密的 JSON 文件，只包含印匣相关信息。作品请另行导出。"]
+    ]],
+    ["一方印 Pro", [
+      ["免费版和 Pro 有什么区别？", "中英文工作台各有 10 款可试排。中文 5 款、英文 6 款可免费导出短边 1080 像素的 PNG。可存 3 方印和 1 套常用款。Pro 一次买断，中英文共用，解锁全部模板原款导出、短边 2160 像素、多套常用款和不限数量的印匣。"],
+      ["买过 Pro，怎样恢复？", "使用购买时的 Apple 账号登录 App Store，在一方印的「设置」中点「恢复购买」。若已显示解锁，无需重复操作。恢复购买只恢复 Pro 权益，草稿、常用款和印章仍保存在原设备。"],
+      ["加载不到价格或付款后没有解锁怎么办？", "请检查网络后重新加载价格。若 Apple 已扣款，请先尝试「恢复购买」，避免重复购买。商店暂时不可用时仍能使用免费功能。"]
+    ]]
+  ],
+  restore: "Apple 购买帮助", refund: "向 Apple 申请退款",
+  date: "生效日期 2026 年 12 月 16 日", privacyIntro: "使用一方印无需注册。照片排版、题字和刻印均在你的设备上完成。",
+  contents: "本页目录", policy: [
+    ["照片与访问权限", "本政策适用于 iPhone 应用「一方印」（Yifang）及本网站。App 通过系统照片选择器接收你选中的项目，在本机完成编辑、装裱与印章渲染。我们不会将作品上传到自己的服务器。", "存入相册时，App 会请求添加照片的权限。你可以在系统设置中更改权限，也可直接通过「分享」把成品存到「文件」或发送至其他应用。"],
+    ["本机存储与删除", "草稿可能包含所选照片的副本及其元数据、题字和背面短笺。印章、常用款和偏好设置也保存在本机。一方印没有账号云同步功能。", "这些内容会保留在本机，直到你移除。在「设置 → 本机存储与草稿」中可逐份删除草稿，也可在印匣和常用款中分别移除相应内容。删除 App 会移除其本机数据。相册、已导出文件和系统备份需要单独管理。"],
+    ["分享与备份", "分享时，你选择的应用或收件人会收到你主动发送的内容。印匣备份为未加密的 JSON 文件，可能含姓名、印文、刻印参数和日期。请存放在安全位置，可在「文件」中删除不再需要的副本。", "根据你的设备设置，系统备份、照片和另存的文件可能由 Apple 或其他存储服务商处理。我们无法代为恢复本机草稿。"],
+    ["购买与恢复", "Apple 处理一方印 Pro 的付款。App 通过 StoreKit 查询购买状态和恢复权益。我们不会收到你的银行卡资料或 Apple 账号密码。"],
+    ["网站与统计", "一方印未接入广告或统计 SDK，不跨应用跟踪你，也不出售你的数据。网站使用本站提供的字体与图片，没有跟踪 Cookie 或统计脚本。", "本站由 GitHub Pages 托管。出于安全目的，GitHub 会记录访问者的 IP 地址。打开 Apple、GitHub 等外部链接后，相应服务的隐私政策适用。"],
+    ["反馈与联系", "如果你发送邮件，我们会收到发件地址和你提供的内容。我们使用这些信息处理你的请求，并仅在处理请求所需的时间内保留来信。你可以来信要求删除相关往来。请勿发送敏感信息。", "政策更新会发布在此页，并标明新的生效日期。对本政策或数据处理有疑问，请通过下方邮箱联系一方印。"]
+  ],
+  github: "GitHub 隐私声明", apple: "Apple 隐私政策", contact: "联系一方印",
+  missing: "没有找到这个页面", home: "返回一方印"
+};
+
+export const tw = {
+  lang: "zh-Hant", name: "一方印", switch: "繁體中文",
+  nav: ["首頁", "技術支援", "隱私權政策"], privacy: "隱私權政策", menu: "選單", languages: "切換語言", skip: "跳至正文", top: "回到頂端",
+  title: "一方印 Yifang · 替照片題字、裝裱、鈐印",
+  desc: "在 iPhone 上為照片挑一張紙，題一句話，刻一方自己的印。看看一張尋常照片，如何成為一幅小畫。",
+  eyebrow: "照片裝裱與刻印", heading: ["給尋常日子，", "留一方天地。"],
+  intro: "選一張照片，題幾行字，落一方朱印。把窗前的光、旅途的風景，收進一幅小畫裡。",
+  cta: "看作品", soon: "即將登陸 iPhone",
+  gallery: "一方小畫", galleryHint: "點開作品，拖曳分界線，對照原照與成品。",
+  galleryNote: "作品由一方印使用內建範例照片製作。部分場景與紙紋由 AI 生成。",
+  previous: "上一幅", next: "下一幅", enlarge: "放大並對照", close: "關閉對照",
+  before: "原照", after: "成品", slider: "調整原照顯示範圍", compareHelp: "拖曳分界線，或點選原照和成品。",
+  prints: {
+    field: ["旅行素箋", "歸途", "暮色中的層層山林，紙邊有英文題字和一方朱印。"],
+    daybook: ["日常手記", "清晨第一杯", "晨光落在咖啡壺上，右邊留出題寫短句的箋格。"],
+    moon: ["月窗", "竹徑聽雨", "林間石階隱入圓窗，右下題字鈐印。"],
+    winter: ["大雪", "寒窗烹茶", "雪窗前一盞熱茶，配手寫節氣名和圓印。"],
+    ginkgo: ["素箋", "銀杏初黃", "金色銀杏掩映屋簷，小幅題字落在紙面右下方。"],
+    octagon: ["八角窗", "初雪", "八角迴紋窗裡的雪塔與竹林。"],
+    temple: ["立軸", "雪林古塔", "雪中竹林與古塔，裱成懸掛的立軸。"]
+  },
+  sealTitle: "刻一方自己的印", sealText: "刻下姓名，也可以挑兩個喜歡的字。中文工作臺可自選章法，英文工作臺可依釋義選印。",
+  stamps: ["清風", "聽松", "南窗"],
+  features: "免費與 Pro", plans: "從一張照片開始", free: "免費版", pro: "一方印 Pro",
+  freeText: "中英文工作臺各有 10 款可試排。中文 5 款、英文 6 款可免費匯出標準 PNG，印匣可存 3 方印。",
+  proText: "一次購買，中英文工作臺共用。解鎖所有範本原款匯出、高畫質、多套常用款和不限數量的印匣。",
+  more: "查看權益詳情", ios: "適用於搭載 iOS 17 或以上版本的 iPhone",
+  help: "技術支援", helpIntro: "找回草稿、儲存作品，或瞭解如何回復購買項目。",
+  helpLabel: "依主題尋找", mailHeading: "還需要協助嗎？", email: "寫信聯絡", copy: "複製信箱", copied: "已複製", copyFail: "請選取電子郵件地址後複製。",
+  mailText: "請簡述操作步驟、遇到的問題和預期結果，附上 iPhone 機型與 iOS 版本。請勿傳送密碼、付款資訊或私人照片。",
+  topics: [
+    ["照片與匯出", [
+      ["怎樣保留合照裡的每一個人？", "從「素箋」開始，取景時選原比例。橫向合照也可試試「橫箋」。月窗、八角窗會裁去部分邊角，選用前可先看預覽。"],
+      ["選了照片卻一直打不開，怎麼辦？", "先到系統「照片」中打開原圖，等它載入完成，尤其是只存放在 iCloud 的照片。回到一方印再選一次。等待時也可以取消匯入，繼續編輯原作。"],
+      ["作品存不到相簿怎麼辦？", "在系統設定中允許一方印加入照片，檢查裝置可用空間後再試。也可以點「分享」，把 PNG 存到「檔案」。"],
+      ["背面的短箋會一起分享嗎？", "英文工作臺預設只匯出正面（Front only）。選擇 Front + back 才會產生正反兩張獨立圖片。分享前請核對所選圖片。"]
+    ]],
+    ["刻印與草稿", [
+      ["怎樣刻姓名印？生僻字刻不出來怎麼辦？", "在中文工作臺點「刻一方印」，輸入姓名或短句，選擇章法後存入印匣。若字庫暫未收錄某個字，可以先換一個字，或來信告訴我們缺少的單字。"],
+      ["以前的草稿在哪裡？", "回到創作時使用的工作臺，打開「草稿」。在「設定 → 儲存空間與草稿」可查看中英文全部草稿。草稿儲存在本機，排查時請保留 App。"],
+      ["換手機前，怎樣帶走印匣？", "在「設定 → 印匣備份」匯出備份，存到「檔案」裡的安全位置。在新裝置上從「檔案」匯入，勾選需要的印章。備份是未加密的 JSON 檔案，只包含印匣相關資訊。作品請另行匯出。"]
+    ]],
+    ["一方印 Pro", [
+      ["免費版和 Pro 有什麼區別？", "中英文工作臺各有 10 款可試排。中文 5 款、英文 6 款可免費匯出短邊 1080 像素的 PNG。可存 3 方印和 1 套常用款。Pro 一次買斷，中英文共用，解鎖所有範本原款匯出、短邊 2160 像素、多套常用款和不限數量的印匣。"],
+      ["買過 Pro，怎樣回復？", "使用購買時的 Apple 帳號登入 App Store，在一方印的「設定」中點「回復購買項目」。若已顯示解鎖，無需重複操作。回復購買項目只回復 Pro 權益，草稿、常用款和印章仍儲存在原裝置。"],
+      ["載入不到價格或付款後沒有解鎖怎麼辦？", "請檢查網路後重新載入價格。若 Apple 已扣款，請先嘗試「回復購買項目」，避免重複購買。商店暫時無法使用時仍能使用免費功能。"]
+    ]]
+  ],
+  restore: "Apple 購買支援", refund: "向 Apple 申請退款",
+  date: "生效日期 2026 年 12 月 16 日", privacyIntro: "使用一方印無須註冊。照片排版、題字和刻印均在你的裝置上完成。",
+  contents: "本頁目錄", policy: [
+    ["照片與存取權限", "本政策適用於 iPhone App「一方印」（Yifang）及本網站。App 透過系統照片選擇器接收你選取的項目，在本機完成編輯、裝裱與印章繪製。我們不會將作品上傳至自己的伺服器。", "存入相簿時，App 會要求加入照片的權限。你可以在系統設定中更改權限，也可直接透過「分享」把成品存到「檔案」或傳送至其他 App。"],
+    ["本機儲存與刪除", "草稿可能包含所選照片的副本及其中繼資料、題字和背面短箋。印章、常用款和偏好設定也儲存在本機。一方印沒有帳號雲端同步功能。", "這些內容會保留在本機，直到你移除。在「設定 → 儲存空間與草稿」中可逐份刪除草稿，也可在印匣和常用款中分別移除相應內容。刪除 App 會移除其本機資料。相簿、已匯出的檔案和系統備份需要單獨管理。"],
+    ["分享與備份", "分享時，你選擇的 App 或收件人會收到你主動傳送的內容。印匣備份為未加密的 JSON 檔案，可能含姓名、印文、刻印參數和日期。請存放在安全位置，可在「檔案」中刪除不再需要的副本。", "依照你的裝置設定，系統備份、照片和另存的檔案可能由 Apple 或其他儲存服務商處理。我們無法代為還原本機草稿。"],
+    ["購買與回復", "Apple 處理一方印 Pro 的付款。App 透過 StoreKit 查詢購買狀態和回復權益。我們不會收到你的信用卡資料或 Apple 帳號密碼。"],
+    ["網站與統計", "一方印未使用廣告或分析 SDK，不跨 App 追蹤你，也不出售你的資料。網站使用本站提供的字型與圖片，沒有追蹤 Cookie 或統計指令碼。", "本站由 GitHub Pages 託管。基於安全考量，GitHub 會記錄訪客的 IP 位址。開啟 Apple、GitHub 等外部連結後，適用相應服務的隱私權政策。"],
+    ["意見回饋與聯絡", "如果你寄信給我們，我們會收到寄件地址和你提供的內容。我們使用這些資訊處理你的請求，並僅在處理請求所需的時間內保留來信。你可以來信要求刪除相關往來。請勿傳送敏感資訊。", "政策更新會刊登於此頁，並標明新的生效日期。對本政策或資料處理有疑問，請透過下方信箱聯絡一方印。"]
+  ],
+  github: "GitHub 隱私權聲明", apple: "Apple 隱私權政策", contact: "聯絡一方印",
+  missing: "找不到這個頁面", home: "回到一方印"
+};

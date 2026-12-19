@@ -24,6 +24,12 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Visit [the local preview](http://127.0.0.1:8000/). Check the language switcher on each page, the gallery slider with touch and keyboard, support contact details, and the privacy effective date. Commit the generated pages and sitemap with their sources. The deployment itself needs no package manager or build service.
 
+## Checking the gallery
+
+The homepage highlights 10 examples. The studio and export label below each one describe the actual print shown. Folding Fan, Arched Window and Ex Libris use a distinct native sample for each locale. Keep the corresponding photo, translated caption and export label together when replacing an example. Check the comparison at mobile width and open `support.html#pro` directly.
+
+The 1.0 gallery lists 23 layouts per studio, including 21 shared designs. There are 25 distinct layouts across both studios. Before changing these counts or the free export lists, verify them against the current app catalog. Run the route checks again after regenerating the site.
+
 ## Credits
 
 Digital prints, sample images, paper, app icon and seal impressions come from Yifang. Some sample scenes and textures are AI-generated. The site serves Latin subsets of [Newsreader](https://github.com/productiontype/Newsreader) and [DM Sans](https://github.com/googlefonts/dm-fonts) locally under the SIL Open Font License. See the [Newsreader license](assets/fonts/newsreader-OFL.txt) and [DM Sans license](assets/fonts/dmsans-OFL.txt).

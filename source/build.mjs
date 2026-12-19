@@ -6,7 +6,9 @@ const site = 'https://yifangapp.github.io/';
 const email = 'yifangyin.support@proton.me';
 const pages = ['index.html', 'support.html', 'privacy.html'];
 const locales = [[en, ''], [zh, 'zh-hans/'], [tw, 'zh-hant/']];
-const photos = {field:'forest', moon:'bamboo', daybook:'morning', winter:'wintertea', ginkgo:'ginkgo', octagon:'wintertower', temple:'wintertower'};
+const localizedArt = ['book', 'fold', 'arch'];
+const premium = new Set([...localizedArt, 'winter', 'temple']);
+const photos = {book:'reading', fold:'river', arch:'lane', field:'forest', moon:'bamboo', daybook:'morning', winter:'wintertea', ginkgo:'ginkgo', octagon:'wintertower', temple:'wintertower'};
 const icons = {
   left:'<path d="M20 12H4m7-7-7 7 7 7"/>', right:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
   down:'<path d="M12 3v17m-7-7 7 7 7-7"/>', up:'<path d="M12 21V4m-7 7 7-7 7 7"/>',
@@ -85,10 +87,16 @@ ${body}
 function overview(c, root) {
   const art = root + 'assets/art/';
   const first = c === en ? 'field' : 'winter';
-  const keys = [first, 'moon', 'daybook', 'ginkgo', 'octagon', 'temple', first === 'winter' ? 'field' : 'winter'];
+  const keys = [first, 'fold', 'moon', 'arch', 'daybook', 'book', 'ginkgo', 'octagon', 'temple', first === 'winter' ? 'field' : 'winter'];
+  const printURL = k => art + k + (localizedArt.includes(k) ? '-' + c.lang : '') + '.webp';
+  const height = k => k === 'book' ? 1364 : ['daybook','field','octagon'].includes(k) ? 1350 : 1440;
+  const access = k => {
+    const english = localizedArt.includes(k) ? c === en : ['field', 'daybook', 'octagon'].includes(k);
+    return c.studioLabels[english ? 0 : 1] + ' · ' + c.exportLabels[Number(premium.has(k))];
+  };
   const initial = c.prints[first];
   const controls = (direction, label) => `<button type="button" class="round" data-dir="${direction}" aria-label="${label}">${icon(direction < 0 ? 'left' : 'right')}</button>`;
-  const image = (k, hero=false) => `<img src="${art}${k}.webp" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${c.prints[k][2]}" width="1080" height="${['daybook','field','octagon'].includes(k) ? 1350 : 1440}">`;
+  const image = (k, hero=false) => `<img src="${printURL(k)}" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${c.prints[k][2]}" width="1080" height="${height(k)}">`;
   return `<main id="main">
   <section class="hero">
     <div class="wrap spread">
@@ -103,13 +111,14 @@ function overview(c, root) {
       </div>
       <div class="exhibit" role="group" aria-label="${c.gallery}">
         <div class="stack">
-          <a class="feature" href="${art}${first}.webp" data-view="${first}" aria-label="${c.enlarge} · ${initial[0]}">${image(first,true)}</a>
+          <a class="feature" href="${printURL(first)}" data-view="${first}" aria-label="${c.enlarge} · ${initial[0]} · ${access(first)}">${image(first,true)}</a>
         </div>
         <div class="browse enhanced">
           ${controls(-1,c.previous)}
           <div class="folio" aria-live="polite" aria-atomic="true"><span id="num">01</span> <span>/</span> ${pad(keys.length)} <i></i><b id="print-name">${initial[0]}</b></div>
           ${controls(1,c.next)}
         </div>
+        <small id="print-access" class="access" aria-live="polite">${access(first)}</small>
       </div>
     </div>
   </section>
@@ -117,9 +126,10 @@ function overview(c, root) {
     <div class="wrap">
       <div class="section-top"><h2>${c.gallery}</h2><p class="enhanced">${c.galleryHint}</p></div>
       <div class="editions">
-${join(keys.slice(1),(key,i) => `        <a class="edition" href="${art}${key}.webp" data-view="${key}">
+${join(keys.slice(1),(key,i) => `        <a class="edition" href="${printURL(key)}" data-view="${key}">
           <span class="mat">${image(key)}</span>
           <span class="caption"><span>${c.prints[key][0]}</span>${icon('ext')}</span>
+          <small class="access">${access(key)}</small>
         </a>`)}
       </div>
       <p class="small">${c.galleryNote}</p>
@@ -150,7 +160,7 @@ ${join(keys.slice(1),(key,i) => `        <a class="edition" href="${art}${key}.w
       <div class="switch-view"><button type="button" data-level="100">${c.before}</button><small>${c.compareHelp}</small><button type="button" data-level="0">${c.after}</button></div>
     </div>
   </dialog>
-  <script type="application/json" id="catalog">${JSON.stringify(keys.map(k=>({key:k, name:c.prints[k][0], caption:c.prints[k][1], alt:c.prints[k][2], photo:art+photos[k]+'-photo.webp'})))}</script>
+  <script type="application/json" id="catalog">${JSON.stringify(keys.map(k=>({key:k, name:c.prints[k][0], access:access(k), height:height(k), caption:c.prints[k][1], alt:c.prints[k][2], photo:art+photos[k]+'-photo.webp'})))}</script>
 </main>`;
 }
 

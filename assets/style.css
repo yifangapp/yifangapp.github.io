@@ -165,7 +165,10 @@ h1 em {color:var(--red);font-weight:400;letter-spacing:-.043em}
 .mat img {position:absolute;inset:0;margin:auto;height:84%;width:auto;max-width:90%;object-fit:contain;box-shadow:1px 2px 4px #25190626,6px 12px 15px #25190626;transition:transform .28s}
 .edition {cursor:zoom-in;min-width:0}
 .caption {justify-content:space-between;margin-top:18px;font-size:26px;line-height:1.25}
-.caption svg {color:var(--muted);width:18px}
+.caption svg {color:var(--muted);width:18px;flex:none}
+.access {display:block;font-size:13px;line-height:1.4;color:var(--muted);margin-top:5px}
+.exhibit .access {margin-top:0}
+.exhibit .browse.enhanced+.access {margin-top:48px}
 .edition:hover .caption,.edition:hover .caption svg {color:var(--red)}
 .small {font-size:14px}
 .seals {display:grid;grid-template-columns:40% 1fr;gap:9%;align-items:center}
@@ -351,6 +354,7 @@ article section:target h2 {color:var(--red)}
   .browse {margin-top:42px;gap:22px}
   .folio {min-width:152px}
   .editions {grid-template-columns:1fr 1fr;gap:30px 5%;margin-top:28px}
+  .edition:last-child:nth-child(odd) {grid-column:1/-1;width:47.5%;justify-self:center}
   .collection,.seals,.plans {padding-block:54px}
   .seals {text-align:left}
   .seals p {margin-left:0}

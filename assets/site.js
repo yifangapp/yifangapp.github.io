@@ -14,6 +14,14 @@ languages.addEventListener('focusout', e => {
   if (e.relatedTarget && !languages.contains(e.relatedTarget)) languages.open = false;
 });
 
+// Open the comparison for visitors following a direct link to the Pro section.
+function showPlans() {
+  const plans = document.querySelector('#pro details');
+  if (plans && location.hash === '#pro') plans.open = true;
+}
+showPlans();
+window.addEventListener('hashchange', showPlans);
+
 const copy = document.querySelector('.copy');
 if (copy && navigator.clipboard?.writeText) {
   const label = copy.querySelector('span');
@@ -51,7 +59,9 @@ function setupPrints(dialog) {
     const print = collection[current];
     feature.dataset.view = print.key;
     feature.href = paths.get(print.key);
-    feature.setAttribute('aria-label', dialog.dataset.label + ' · ' + print.name);
+    feature.setAttribute('aria-label', dialog.dataset.label + ' · ' + print.name + ' · ' + print.access);
+    document.getElementById('print-access').textContent = print.access;
+    sheet.height = print.height;
     sheet.alt = print.alt;
     sheet.src = feature.href;
     document.getElementById('num').textContent = String(current+1).padStart(2, '0');
@@ -105,7 +115,7 @@ function setupPrints(dialog) {
     photo.src = print.photo;
     result.src = link.href;
     result.alt = print.alt;
-    compare.style.setProperty('--ratio', ['field', 'daybook', 'octagon'].includes(print.key) ? 0.8 : 0.75);
+    compare.style.setProperty('--ratio', 1080 / print.height);
     reveal(38);
     dialog.showModal();
     slider.focus({preventScroll:true});

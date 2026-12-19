@@ -35,17 +35,35 @@ for (const [dir, language] of Object.entries(locales)) {
     resource(html.match(/property="og:image" content="([^"]+)"/)[1], file);
     if (page === 'index.html') {
       const prints = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1]);
-      assert.equal(new Set(prints.map(it=>it.key)).size, 7);
-      for (const p of prints) resource(p.photo,file);
+      assert.equal(new Set(prints.map(it=>it.key)).size, 10);
+      assert.match(html, /120/);
+      assert.match(html, /23/);
+      const previews = [...html.matchAll(/href="([^"]+)" data-view="([^"]+)"/g)];
+      assert.equal(previews.length, prints.length, file);
+      for (const [i,p] of prints.entries()) {
+        resource(p.photo,file);
+        const [,link,key] = previews[i];
+        assert.equal(key,p.key);
+        const localized = ['book','fold','arch'].includes(key);
+        const suffix = localized ? '-' + language : '';
+        assert.ok(link.endsWith('/' + key + suffix + '.webp'), link);
+        const english = localized ? language === 'en' : ['field','daybook','octagon'].includes(key);
+        const studio = language === 'en' ? (english ? 'English' : 'Chinese') : (english ? '英文' : '中文');
+        assert.ok(p.access.startsWith(studio + ' · '), file + ' · ' + key);
+        assert.equal(p.access.includes('Pro'), localized || ['winter','temple'].includes(key), file + ' ' + key);
+      }
     } else {
       assert.ok(html.includes('mailto:yifangyin.support@proton.me'));
       if (page === 'support.html') {
-        assert.equal(html.match(/class="faq"/g)?.length,10);
+        assert.equal(html.match(/class="faq"/g)?.length,13);
         const comparison = html.match(/<dl class="plan-details">([\s\S]*?)<\/dl>/)?.[1];
         assert.ok(comparison, file);
         const parts = [...comparison.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>/g)];
         assert.equal(parts.length, 4, file);
-        assert.deepEqual(parts[0][2].match(/\d+/g).sort(), ['1', '10', '1080', '3', '5', '6'], file);
+        for (const word of ['120','zhulu','21','25','Field Note','Deckled Paper','Daybook','Moon Gate','Octagonal Window','Postcard']) {
+          assert.ok(html.includes(word), file + ' · ' + word);
+        }
+        assert.deepEqual(parts[0][2].match(/\d+/g).sort(), ['1', '1080', '23', '3', '5', '6'], file);
         for (const [i, terms] of [['PNG'], ['Pro', '2160'], ['2–9', '2048', 'PNG'], ['Pro']].entries()) {
           for (const term of terms) assert.ok(parts[i][0].includes(term), file + ' · ' + term);
         }

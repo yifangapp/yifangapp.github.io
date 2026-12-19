@@ -1,6 +1,6 @@
 // Run from the repository root after generating the HTML.
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {posix} from 'node:path';
 
 const read = file => readFileSync(file, 'utf8');
@@ -14,6 +14,7 @@ const resource = (path, file) => {
   if (url.hash) assert.ok(read(target).includes('id="' + url.hash.slice(1) + '"'), url.href);
 };
 const locales = {'':'en', 'en/':'en', 'zh-hans/':'zh-Hans', 'zh-hant/':'zh-Hant'};
+const used = new Set();
 function check(file) {
   const html = read(file);
   assert.equal(html.match(/<h1>/g)?.length, 1, file);
@@ -34,24 +35,32 @@ for (const [dir, language] of Object.entries(locales)) {
     assert.ok(map.includes('<loc>' + canonical + '</loc>'));
     resource(html.match(/property="og:image" content="([^"]+)"/)[1], file);
     if (page === 'index.html') {
-      const prints = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1]);
-      assert.equal(new Set(prints.map(it=>it.key)).size, 10);
+      const eng = language === 'en';
+      const expected = [eng ? 'field' : 'winter', 'seal-owner', 'seal-breeze', 'seal-pines',
+        'moon-' + (language === 'zh-Hant' ? 'zh-Hant' : 'zh-Hans'), 'book-' + language];
+      const files = [...html.matchAll(/<img src="(?:\.\.\/)?assets\/prints\/([^"]+)\.webp"/g)];
+      assert.deepEqual(files.map(m => m[1]), expected, file);
+      for (const name of expected) used.add(name + '.webp');
+      assert.ok(html.indexOf('id="seals"') < html.indexOf('id="gallery"'), file);
       assert.match(html, /120/);
       assert.match(html, /23/);
-      const previews = [...html.matchAll(/href="([^"]+)" data-view="([^"]+)"/g)];
-      assert.equal(previews.length, prints.length, file);
-      for (const [i,p] of prints.entries()) {
-        resource(p.photo,file);
-        const [,link,key] = previews[i];
-        assert.equal(key,p.key);
-        const localized = ['book','fold','arch'].includes(key);
-        const suffix = localized ? '-' + language : '';
-        assert.ok(link.endsWith('/' + key + suffix + '.webp'), link);
-        const english = localized ? language === 'en' : ['field','daybook','octagon'].includes(key);
-        const studio = language === 'en' ? (english ? 'English' : 'Chinese') : (english ? '英文' : '中文');
-        assert.ok(p.access.startsWith(studio + ' · '), file + ' · ' + key);
-        assert.equal(p.access.includes('Pro'), localized || ['winter','temple'].includes(key), file + ' ' + key);
-      }
+      assert.doesNotMatch(html, /data-view=|data-dir=|id="catalog"|assets\/art\//);
+      assert.equal(html.match(/aria-haspopup="dialog"/g)?.length, 1, file);
+      assert.match(html, /moon-[^"]+\.webp"[^>]*>\s*<button class="compare/);
+      const photos = [...html.matchAll(/data-src="([^"]+)"/g)];
+      assert.equal(photos.length, 1, file);
+      assert.ok(photos[0][1].endsWith('assets/prints/bamboo.webp'));
+      resource(photos[0][1],file);
+      used.add('bamboo.webp');
+      const access = [...html.matchAll(/<small class="access">([^<]+)<\/small>/g)].map(m=>m[1]);
+      const cn = eng ? 'Chinese' : '中文';
+      const studio = eng ? 'English' : cn;
+      assert.deepEqual(access.map(s=>s.split(' · ')[0]), [studio, cn, studio], file);
+      assert.deepEqual(access.map(s=>s.includes('Pro')), [!eng,false,true], file);
+      assert.equal(html.match(/class="marks"/g)?.length,1);
+      for (const seal of ['沈若溪','清風','聽松']) assert.ok(html.includes('alt="' + seal + '"'), file);
+      assert.ok(html.includes('href="support.html#pro"'),file);
+      assert.ok(html.includes('content="' + base + 'assets/share-' + language + '.jpg"'),file);
     } else {
       assert.ok(html.includes('mailto:yifangyin.support@proton.me'));
       if (page === 'support.html') {
@@ -72,7 +81,12 @@ for (const [dir, language] of Object.entries(locales)) {
   }
 }
 check('404.html');
+// Unlinked files in the Pages tree are still public. Keep only the samples we display.
+assert.deepEqual(readdirSync('assets/prints').sort(), [...used].sort(), 'Unexpected or missing website artwork');
+assert.ok(!existsSync('assets/art'), 'Remove the old full-size artwork directory');
+assert.deepEqual(readdirSync('assets').filter(f=>f.endsWith('.jpg')).sort(),
+  ['share-en.jpg','share-zh-Hans.jpg','share-zh-Hant.jpg']);
 for (const [, path] of read('assets/style.css').matchAll(/url\("(.+?)"\)/g)) {
   assert.ok(existsSync(posix.join('assets',path)), path);
 }
-console.log('Checked 12 localized routes, 404, sitemap, contacts and local assets.');
+console.log('Checked 12 localized routes, 404, sitemap, contacts, 3 prints per page and one photo comparison.');

@@ -6,9 +6,6 @@ const site = 'https://yifangapp.github.io/';
 const email = 'yifangyin.support@proton.me';
 const pages = ['index.html', 'support.html', 'privacy.html'];
 const locales = [[en, ''], [zh, 'zh-hans/'], [tw, 'zh-hant/']];
-const localizedArt = ['book', 'fold', 'arch'];
-const premium = new Set([...localizedArt, 'winter', 'temple']);
-const photos = {book:'reading', fold:'river', arch:'lane', field:'forest', moon:'bamboo', daybook:'morning', winter:'wintertea', ginkgo:'ginkgo', octagon:'wintertower', temple:'wintertower'};
 const icons = {
   left:'<path d="M20 12H4m7-7-7 7 7 7"/>', right:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
   down:'<path d="M12 3v17m-7-7 7 7 7-7"/>', up:'<path d="M12 21V4m-7 7 7-7 7 7"/>',
@@ -21,7 +18,6 @@ const icons = {
 };
 const icon = key => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg>`;
 const link = (url, text) => `<a class="inklink" href="${url}">${text} ${icon('ext')}</a>`;
-const pad = n => String(n).padStart(2,'0');
 const mail = `<a class="mail" href="mailto:${email}">${email}</a>`;
 const join = (arr, render) => arr.map(render).join('\n');
 const route = (dir, page) => site + dir + (page === 'index.html' ? '' : page);
@@ -54,13 +50,13 @@ ${join(locales, ([loc, dir]) => `<link rel="alternate" hreflang="${loc.lang}" hr
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${site}assets/cover${c === en ? '' : '-'+c.lang.toLowerCase()}.jpg">
+<meta property="og:image" content="${site}assets/share-${c.lang}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">`}
 <link rel="icon" href="${root}assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/icon.png">
-<link rel="stylesheet" href="${root}assets/style.css">
-<script defer src="${root}assets/site.js"></script>
+<link rel="stylesheet" href="${root}assets/style.css?v=5">
+<script defer src="${root}assets/site.js?v=5"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">${c.skip}</a>
@@ -85,18 +81,17 @@ ${body}
 }
 
 function overview(c, root) {
-  const art = root + 'assets/art/';
+  const art = root + 'assets/prints/';
   const first = c === en ? 'field' : 'winter';
-  const keys = [first, 'fold', 'moon', 'arch', 'daybook', 'book', 'ginkgo', 'octagon', 'temple', first === 'winter' ? 'field' : 'winter'];
-  const printURL = k => art + k + (localizedArt.includes(k) ? '-' + c.lang : '') + '.webp';
-  const height = k => k === 'book' ? 1364 : ['daybook','field','octagon'].includes(k) ? 1350 : 1440;
-  const access = k => {
-    const english = localizedArt.includes(k) ? c === en : ['field', 'daybook', 'octagon'].includes(k);
-    return c.studioLabels[english ? 0 : 1] + ' · ' + c.exportLabels[Number(premium.has(k))];
+  // Use a Chinese inscription for Moon Gate in every locale. Only this free print has a comparison.
+  const moon = 'moon-' + (c === tw ? tw.lang : zh.lang);
+  const file = {moon, book:'book-' + c.lang, [first]:first};
+  const access = key => {
+    const english = c === en && key !== 'moon';
+    return c.studioLabels[english ? 0 : 1] + ' · ' + c.exportLabels[key === 'moon' || key === 'field' ? 0 : 1];
   };
-  const initial = c.prints[first];
-  const controls = (direction, label) => `<button type="button" class="round" data-dir="${direction}" aria-label="${label}">${icon(direction < 0 ? 'left' : 'right')}</button>`;
-  const image = (k, hero=false) => `<img src="${printURL(k)}" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${c.prints[k][2]}" width="1080" height="${height(k)}">`;
+  const image = (key, width, height) => `<img src="${art}${file[key]}.webp" ${key === first ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${c.prints[key][1]}" width="${width}" height="${height}">`;
+  const caption = key => `<figcaption><span class="caption">${c.prints[key][0]}</span><small class="access">${access(key)}</small></figcaption>`;
   return `<main id="main">
   <section class="hero">
     <div class="wrap spread">
@@ -105,40 +100,45 @@ function overview(c, root) {
         <h1>${c.heading[0]}<br><em>${c.heading[1]}</em></h1>
         <p class="intro">${c.intro}</p>
         <div class="actions">
-          <a class="primary" href="#gallery">${c.cta} ${icon('down')}</a>
+          <a class="primary" href="#seals">${c.cta} ${icon('down')}</a>
           <span class="release">${icon('mobile')}${c.soon}</span>
         </div>
       </div>
-      <div class="exhibit" role="group" aria-label="${c.gallery}">
-        <div class="stack">
-          <a class="feature" href="${printURL(first)}" data-view="${first}" aria-label="${c.enlarge} · ${initial[0]} · ${access(first)}">${image(first,true)}</a>
-        </div>
-        <div class="browse enhanced">
-          ${controls(-1,c.previous)}
-          <div class="folio" aria-live="polite" aria-atomic="true"><span id="num">01</span> <span>/</span> ${pad(keys.length)} <i></i><b id="print-name">${initial[0]}</b></div>
-          ${controls(1,c.next)}
-        </div>
-        <small id="print-access" class="access" aria-live="polite">${access(first)}</small>
-      </div>
+      <figure class="exhibit">
+        <div class="stack">${image(first,768,first === 'field' ? 960 : 1024)}</div>
+        ${caption(first)}
+      </figure>
+    </div>
+  </section>
+  <section class="seals wrap" id="seals">
+    <div>
+      <h2>${c.sealTitle}</h2>
+      <p>${c.sealText}</p>
+      <a class="inklink" href="#gallery">${c.viewPrints} ${icon('down')}</a>
+    </div>
+    <div class="marks">
+      ${join(['owner','breeze','pines'], (key,i) => `<figure><img src="${art}seal-${key}.webp" width="216" height="216" loading="lazy" alt="${['沈若溪','清風','聽松'][i]}"><figcaption>${c.stamps[i][0]}<small>${c.stamps[i][1]}</small></figcaption></figure>`)}
     </div>
   </section>
   <section class="collection" id="gallery">
     <div class="wrap">
-      <div class="section-top"><h2>${c.gallery}</h2><p class="enhanced">${c.galleryHint}</p></div>
+      <h2>${c.gallery[0]} <em>${c.gallery[1]}</em></h2>
+      <p class="story">${c.story}</p>
       <div class="editions">
-${join(keys.slice(1),(key,i) => `        <a class="edition" href="${printURL(key)}" data-view="${key}">
-          <span class="mat">${image(key)}</span>
-          <span class="caption"><span>${c.prints[key][0]}</span>${icon('ext')}</span>
-          <small class="access">${access(key)}</small>
-        </a>`)}
+        <figure>
+          <div class="mat">
+            ${image('moon',648,864)}
+            <button class="compare enhanced" aria-haspopup="dialog" aria-label="${c.prints.moon[0]} · ${c.compare}">${icon('compare')}${c.compare}</button>
+          </div>
+          ${caption('moon')}
+        </figure>
+        <figure>
+          <div class="mat">${image('book',648,819)}</div>
+          ${caption('book')}
+        </figure>
       </div>
+      <p class="invitation">${c.invitation}</p>
       <p class="small">${c.galleryNote}</p>
-    </div>
-  </section>
-  <section class="seals wrap">
-    <div><h2>${c.sealTitle}</h2><p>${c.sealText}</p></div>
-    <div class="marks">
-      ${join(['清風','聽松','南窗'], (symbol,i) => `<figure><img src="${art}seal-${i}.webp" width="115" height="115" loading="lazy" alt="${symbol}"><figcaption>${c.stamps[i]}<small>${['Qīngfēng','Tīngsōng','Nánchuāng'][i]}</small></figcaption></figure>`)}
     </div>
   </section>
   <section class="plans">
@@ -148,19 +148,18 @@ ${join(keys.slice(1),(key,i) => `        <a class="edition" href="${printURL(key
       <div><h3>${c.pro}</h3><p>${c.proText}</p></div>
     </div>
   </section>
-  <dialog aria-labelledby="compare-title" data-label="${c.enlarge}">
+  <dialog aria-labelledby="compare-title">
     <div class="dialog-inner">
-      <div class="dialog-top"><h2 id="compare-title"></h2><button class="round close" type="button" aria-label="${c.close}">${icon('close')}</button></div>
+      <div class="dialog-top"><h2 id="compare-title">${c.prints.moon[0]}</h2><button class="round close" type="button" aria-label="${c.close}">${icon('close')}</button></div>
       <div class="comparison">
-        <img class="photo" alt="${c.before}">
-        <img class="result" alt="${c.after}">
+        <img class="photo" data-src="${art}bamboo.webp" alt="${c.before}">
+        <img class="result" alt="${c.prints.moon[1]}">
         <span class="divider">${icon('compare')}</span>
-        <input aria-label="${c.slider}" type="range" min="0" max="100" value="65">
+        <input aria-label="${c.slider}" type="range" min="0" max="100" value="38">
       </div>
       <div class="switch-view"><button type="button" data-level="100">${c.before}</button><small>${c.compareHelp}</small><button type="button" data-level="0">${c.after}</button></div>
     </div>
   </dialog>
-  <script type="application/json" id="catalog">${JSON.stringify(keys.map(k=>({key:k, name:c.prints[k][0], access:access(k), height:height(k), caption:c.prints[k][1], alt:c.prints[k][2], photo:art+photos[k]+'-photo.webp'})))}</script>
 </main>`;
 }
 

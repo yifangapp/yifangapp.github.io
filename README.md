@@ -10,7 +10,7 @@ The public website for [Yifang for iPhone](https://yifangapp.github.io/). GitHub
 | 简体中文 | [首页](/zh-hans/index.html) | [技术支持](/zh-hans/support.html) | [隐私政策](/zh-hans/privacy.html) |
 | 繁體中文 | [首頁](/zh-hant/index.html) | [技術支援](/zh-hant/support.html) | [隱私權政策](/zh-hant/privacy.html) |
 
-The original `/en/` addresses also serve English. Their canonical URLs point to the corresponding root pages. The three language versions work without JavaScript. The optional script adds print comparisons, browsing controls and email copying.
+The original `/en/` addresses also serve English. Their canonical URLs point to the corresponding root pages. The three language versions work without JavaScript. The optional script adds a photo comparison for Moon Gate and email copying on the support page.
 
 ## Editing
 
@@ -26,7 +26,9 @@ Visit [the local preview](http://127.0.0.1:8000/). Check the language switcher o
 
 ## Checking the gallery
 
-The homepage highlights 10 examples. The studio and export label below each one describe the actual print shown. Folding Fan, Arched Window and Ex Libris use a distinct native sample for each locale. Keep the corresponding photo, translated caption and export label together when replacing an example. Check the comparison at mobile width and open `support.html#pro` directly.
+Each homepage shows three works signed with the same Shen Ruoxi name seal. The opening print is Field Note in English and Major Snow in Chinese. Moon Gate uses a Chinese inscription in every locale. Ex Libris follows the selected language. Only Moon Gate, a free layout, offers a photo comparison. The adjacent type samples show a name seal in white and two art names in red.
+
+Use web previews from the native renderer in `assets/prints/`. Render the first print at 768 px wide, the two smaller prints at 648 px, and seal impressions at 216 px. For the comparison, keep only a scaled 648 px copy of the bamboo photo. Keep all other source images and unselected pieces outside the public repository. The checker flags unused prints. Update the three 1200 × 630 sharing cards with the headline and featured print when those change.
 
 The 1.0 gallery lists 23 layouts per studio, including 21 shared designs. There are 25 distinct layouts across both studios. Before changing these counts or the free export lists, verify them against the current app catalog. Run the route checks again after regenerating the site.
 

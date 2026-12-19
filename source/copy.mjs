@@ -11,8 +11,8 @@ export const en = {
   stamps: [["Shen Ruoxi", "Name seal"], ["Fresh Breeze", "Qīngfēng"], ["Listening to the Pines", "Tīngsōng"]],
   gallery: ["One seal.", "Many stories."],
   story: "A walk through bamboo. A cat asleep on a book. Look for Shen Ruoxi’s seal on both.",
-  invitation: "Discover the rest in Yifang.",
-  galleryNote: "Made in Yifang with sample photos. Some scenes and paper textures are AI-generated.",
+  invitation: "Your photos will tell a different story.",
+  galleryNote: "Made in Yifang with sample photos.", sources: "Material sources",
   compare: "Compare with photo", close: "Close comparison",
   before: "Photo", after: "Print", slider: "Reveal the original photo", compareHelp: "Drag the divider or choose a view.",
   studioLabels: ["English", "Chinese"], exportLabels: ["Free export", "Pro export"],
@@ -33,7 +33,8 @@ export const en = {
       ["How do I keep the whole photo in the frame?", "Open Browse templates → Try my photo. After choosing your photo, turn on Full photo. This shows layouts that keep the whole image. To compare layouts, tap Pin on one, open another and tap Compare."],
       ["Why won’t my photo open?", "Open it in Photos and wait for the full image to load, especially if it’s stored in iCloud. Go back to Yifang and select it again. You can cancel a slow import and keep editing your current print."],
       ["Why can’t I save to Photos?", "In iOS Settings, allow Yifang to add photos. Check that you have space, then try again. You can also choose Share and save the PNG to Files."],
-      ["Will the note on the back be shared?", "In the English studio, Front only is the default. Choose Front + back to export two separate images. Check both before sharing."]
+      ["Will the note on the back be shared?", "In the English studio, Front only is the default. Choose Front + back to export two separate images. Check both before sharing."],
+      ["Where do the sample images come from?", "Some sample scenes and paper textures were created using artificial intelligence. Dates and places in the examples are illustrative. Yifang creates your seals, lettering and frames on your device.", "materials"]
     ]],
     ["Seals & drafts", [
       ["How do I make a seal and use it again?", "Tap Create my seal. Use Chinese characters lets you enter a Chinese name. If a character is missing, try another or tell us which one. Choose by meaning offers art names with English explanations. After carving, sign a photo or make a seal card. Tap Use my seal on the home screen for your default seal. Open Create my seal to see the full collection."],
@@ -81,8 +82,8 @@ export const zh = {
   stamps: [["沈若溪", "姓名章 · 白文"], ["清风", "雅号 · 朱文"], ["听松", "雅号 · 朱文"]],
   gallery: ["一方印，", "许多故事。"],
   story: "走过的竹径，读到一半的书，落款都是「沈若溪」。",
-  invitation: "其余的，留给你慢慢发现。",
-  galleryNote: "作品由一方印使用内置样片制作。部分场景与纸纹由 AI 生成。",
+  invitation: "换上你的照片，便是另一番风景。",
+  galleryNote: "示例作品均在一方印中完成。", sources: "素材来源",
   compare: "对照原照", close: "关闭对照",
   before: "原照", after: "成品", slider: "调节原照显示范围", compareHelp: "拖动分界线，或点选两侧。",
   studioLabels: ["英文", "中文"], exportLabels: ["免费导出", "Pro 原款导出"],
@@ -103,7 +104,8 @@ export const zh = {
       ["怎样保留合照里的每一个人？", "打开「模板」，点「用我的照片试排」。选好照片后打开「只看全图」，就能筛出保留完整画面的款式。在一款的预览中点「固定对比」，再打开另一款点「对比」。"],
       ["选了照片却一直打不开，怎么办？", "先到系统「照片」中打开原图，等它加载完成，尤其是只存放在 iCloud 的照片。回到一方印再选一次。等待时也可以取消导入，继续编辑原作。"],
       ["作品存不到相册怎么办？", "在系统设置中允许一方印添加照片，检查设备可用空间后重试。也可以点「分享」，把 PNG 存到「文件」。"],
-      ["背面的短笺会一起分享吗？", "英文工作台默认只导出正面（Front only）。选择 Front + back 才会生成正反两张独立图片。分享前请核对所选图片。"]
+      ["背面的短笺会一起分享吗？", "英文工作台默认只导出正面（Front only）。选择 Front + back 才会生成正反两张独立图片。分享前请核对所选图片。"],
+      ["示例作品里的画面和纸纹从哪里来？", "部分示例场景与纸张纹理由人工智能生成，日期和地点仅作示意。你的印章、题字与装裱都在本机完成。", "materials"]
     ]],
     ["刻印与草稿", [
       ["怎样刻印，下次怎么再用？", "点「刻一方印」，输入中文姓名或取雅号，选好章法后刻印。若有缺字，可换字或来信告诉我们缺少的单字。存入印匣后，首页点「选图落款」复用常用印。若有未完成的作品，点「新建」再选照片。英文界面可直接点 Create my seal 输入汉字或按含义选印。"],
@@ -151,8 +153,8 @@ export const tw = {
   stamps: [["沈若溪", "姓名章 · 白文"], ["清風", "雅號 · 朱文"], ["聽松", "雅號 · 朱文"]],
   gallery: ["一方印，", "許多故事。"],
   story: "走過的竹徑，讀到一半的書，落款都是「沈若溪」。",
-  invitation: "其餘的，留給你慢慢發現。",
-  galleryNote: "作品由一方印使用內建範例照片製作。部分場景與紙紋由 AI 生成。",
+  invitation: "換上你的照片，便是另一番風景。",
+  galleryNote: "範例作品都在一方印中完成。", sources: "素材來源",
   compare: "對照原照", close: "關閉對照",
   before: "原照", after: "成品", slider: "調整原照顯示範圍", compareHelp: "拖曳分界線，或點選兩側。",
   studioLabels: ["英文", "中文"], exportLabels: ["免費匯出", "Pro 原樣匯出"],
@@ -173,7 +175,8 @@ export const tw = {
       ["怎樣保留合照裡的每一個人？", "打開「範本」，點「用我的照片試排」。選好照片後開啟「只看全圖」，就能篩選出保留完整畫面的款式。在一款的預覽中點「固定對照」，再打開另一款點「對照」。"],
       ["選了照片卻一直打不開，怎麼辦？", "先到系統「照片」中打開原圖，等它載入完成，尤其是只存放在 iCloud 的照片。回到一方印再選一次。等待時也可以取消匯入，繼續編輯原作。"],
       ["作品存不到相簿怎麼辦？", "在系統設定中允許一方印加入照片，檢查裝置可用空間後再試。也可以點「分享」，把 PNG 存到「檔案」。"],
-      ["背面的短箋會一起分享嗎？", "英文工作臺預設只匯出正面（Front only）。選擇 Front + back 才會產生正反兩張獨立圖片。分享前請核對所選圖片。"]
+      ["背面的短箋會一起分享嗎？", "英文工作臺預設只匯出正面（Front only）。選擇 Front + back 才會產生正反兩張獨立圖片。分享前請核對所選圖片。"],
+      ["範例作品裡的畫面與紙紋從哪裡來？", "部分範例場景與紙張紋理由人工智慧生成，日期與地點僅供示意。你的印章、題字與裝裱都在本機完成。", "materials"]
     ]],
     ["刻印與草稿", [
       ["怎樣刻印，下次怎麼再用？", "點「刻一方印」，輸入中文姓名或取雅號，選好章法後刻印。若有缺字，可換字或來信告訴我們缺少的單字。存入印匣後，首頁點「選圖落款」重複使用常用印。若有未完成的作品，點「新建」再選照片。英文介面可直接點 Create my seal 輸入漢字或依含義選印。"],

@@ -14,13 +14,14 @@ languages.addEventListener('focusout', e => {
   if (e.relatedTarget && !languages.contains(e.relatedTarget)) languages.open = false;
 });
 
-// Open the comparison for visitors following a direct link to the Pro section.
-function showPlans() {
-  const plans = document.querySelector('#pro details');
-  if (plans && location.hash === '#pro') plans.open = true;
+// Keep both support links usable as ordinary anchors without JavaScript.
+function showAnswer() {
+  const answer = location.hash === '#pro' ? document.querySelector('#pro details')
+    : location.hash === '#materials' ? document.getElementById('materials') : null;
+  if (answer) answer.open = true;
 }
-showPlans();
-window.addEventListener('hashchange', showPlans);
+showAnswer();
+window.addEventListener('hashchange', showAnswer);
 
 const copy = document.querySelector('.copy');
 if (copy && navigator.clipboard?.writeText) {

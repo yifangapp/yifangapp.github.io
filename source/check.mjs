@@ -60,11 +60,16 @@ for (const [dir, language] of Object.entries(locales)) {
       assert.equal(html.match(/class="marks"/g)?.length,1);
       for (const seal of ['沈若溪','清風','聽松']) assert.ok(html.includes('alt="' + seal + '"'), file);
       assert.ok(html.includes('href="support.html#pro"'),file);
+      assert.ok(html.includes('href="support.html#materials"'),file);
+      assert.doesNotMatch(html, /\bAI\b|artificial intelligence|人工智能|人工智慧/i);
       assert.ok(html.includes('content="' + base + 'assets/share-' + language + '.jpg"'),file);
     } else {
       assert.ok(html.includes('mailto:yifangyin.support@proton.me'));
       if (page === 'support.html') {
-        assert.equal(html.match(/class="faq"/g)?.length,13);
+        assert.equal(html.match(/class="faq"/g)?.length,14);
+        const materials = html.match(/<details class="faq" id="materials">([\s\S]*?)<\/details>/)?.[1];
+        const origin = {en: 'artificial intelligence', 'zh-Hans': '人工智能', 'zh-Hant': '人工智慧'};
+        assert.ok(materials?.includes(origin[language]), file);
         const comparison = html.match(/<dl class="plan-details">([\s\S]*?)<\/dl>/)?.[1];
         assert.ok(comparison, file);
         const parts = [...comparison.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>/g)];

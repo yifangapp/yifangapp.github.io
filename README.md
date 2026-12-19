@@ -10,7 +10,7 @@ The public website for [Yifang for iPhone](https://yifangapp.github.io/). GitHub
 | 简体中文 | [首页](/zh-hans/index.html) | [技术支持](/zh-hans/support.html) | [隐私政策](/zh-hans/privacy.html) |
 | 繁體中文 | [首頁](/zh-hant/index.html) | [技術支援](/zh-hant/support.html) | [隱私權政策](/zh-hant/privacy.html) |
 
-The original `/en/` addresses also serve English. Their canonical URLs point to the corresponding root pages. The three language versions work without JavaScript. The optional script adds a photo comparison for Moon Gate and email copying on the support page.
+The original `/en/` addresses also serve English. Their canonical URLs point to the corresponding root pages. The three language versions work without JavaScript. The optional script adds a photo comparison for Moon Gate and email copying on the support page. It also opens the linked answer when visitors follow `support.html#materials` from the gallery or `support.html#pro` from the plans section.
 
 ## Editing
 

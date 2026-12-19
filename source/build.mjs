@@ -55,8 +55,8 @@ ${join(locales, ([loc, dir]) => `<link rel="alternate" hreflang="${loc.lang}" hr
 <meta property="og:image:height" content="630">`}
 <link rel="icon" href="${root}assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/icon.png">
-<link rel="stylesheet" href="${root}assets/style.css?v=5">
-<script defer src="${root}assets/site.js?v=5"></script>
+<link rel="stylesheet" href="${root}assets/style.css?v=6">
+<script defer src="${root}assets/site.js?v=6"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">${c.skip}</a>
@@ -138,7 +138,7 @@ function overview(c, root) {
         </figure>
       </div>
       <p class="invitation">${c.invitation}</p>
-      <p class="small">${c.galleryNote}</p>
+      <p class="small">${c.galleryNote} <a href="support.html#materials">${c.sources}</a></p>
     </div>
   </section>
   <section class="plans">
@@ -171,7 +171,7 @@ function reading(c, root, support) {
     : `<p>${content}</p>`;
   const topic = (group,i) => `<section id="${ids[i]}">
         <h2>${group[0]}</h2>
-        ${join(group[1], ([q,a])=>`<details class="faq"><summary>${q}</summary>${answer(a)}</details>`)}
+        ${join(group[1], ([q,a,id])=>`<details class="faq"${id ? ` id="${id}"` : ''}><summary>${q}</summary>${answer(a)}</details>`)}
         ${i===2 ? `<div class="links">${link('https://support.apple.com/108096',c.restore)} ${link('https://support.apple.com/118223',c.refund)}</div>` : ''}
       </section>`;
   const policy = (group,i) => `<section id="${ids[i]}">

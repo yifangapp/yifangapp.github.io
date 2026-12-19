@@ -177,7 +177,11 @@ h1 {font-size:clamp(58px,6.6vw,103px)}
 .editions figcaption {margin-top:42px}
 .access {display:block;font-size:13px;line-height:1.45;color:var(--muted);margin-top:4px}
 .invitation {font:italic 400 clamp(25px,2.25vw,35px)/1.35 var(--serif);color:var(--red);text-wrap:balance}
-.collection .small {margin-top:12px;text-wrap:balance}
+.collection .small {margin-top:6px;text-wrap:balance}
+.collection .small a {
+  display:inline-flex;min-height:44px;align-items:center;padding-inline:4px;
+  color:var(--red);text-decoration:underline;text-underline-offset:4px;
+}
 .small {font-size:14px}
 .seals {display:grid;grid-template-columns:43% 1fr;gap:7%;align-items:center}
 .seals p {margin-top:20px;max-width:27em}
@@ -258,7 +262,8 @@ article section+section {margin-top:54px}
 article h2 {font-size:clamp(32px,3.4vw,46px);margin-bottom:19px}
 article p {color:#514f47;line-height:1.8;margin-top:14px}
 article section:target h2 {color:var(--red)}
-.faq {border-bottom:1px solid var(--rule)}
+.faq {border-bottom:1px solid var(--rule);scroll-margin-top:24px}
+.faq:target summary {color:var(--red)}
 .faq:first-of-type {border-top:1px solid var(--rule)}
 .faq summary {display:flex;align-items:center;gap:18px;justify-content:space-between;padding:21px 0;font-weight:500;font-size:18px}
 .faq summary::after {

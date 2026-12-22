@@ -3,6 +3,8 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { en, zh, tw } from './copy.mjs';
 
 const site = 'https://yifangapp.github.io/';
+const appId = '6845913704';
+const storeUrl = `https://apps.apple.com/app/id${appId}`;
 const email = 'yifangyin.support@proton.me';
 const pages = ['index.html', 'support.html', 'privacy.html'];
 const locales = [[en, ''], [zh, 'zh-hans/'], [tw, 'zh-hant/']];
@@ -43,7 +45,7 @@ function pageHTML(c, directory, page) {
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <meta name="theme-color" content="#f8f5ed">
-${pageNo < 0 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">
+${pageNo === 0 ? `<meta name="apple-itunes-app" content="app-id=${appId}">\n` : ''}${pageNo < 0 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">
 ${join(locales, ([loc, dir]) => `<link rel="alternate" hreflang="${loc.lang}" href="${route(dir,page)}">`)}
 <link rel="alternate" hreflang="x-default" href="${route('',page)}">
 <meta property="og:type" content="website">
@@ -55,7 +57,7 @@ ${join(locales, ([loc, dir]) => `<link rel="alternate" hreflang="${loc.lang}" hr
 <meta property="og:image:height" content="630">`}
 <link rel="icon" href="${root}assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/icon.png">
-<link rel="stylesheet" href="${root}assets/style.css?v=6">
+<link rel="stylesheet" href="${root}assets/style.css?v=7">
 <script defer src="${root}assets/site.js?v=6"></script>
 </head>
 <body id="top">
@@ -82,6 +84,7 @@ ${body}
 
 function overview(c, root) {
   const art = root + 'assets/prints/';
+  const download = `<a class="primary download" href="${storeUrl}">${c.download} ${icon('ext')}</a>`;
   const first = c === en ? 'field' : 'winter';
   // Use a Chinese inscription for Moon Gate in every locale. Only this free print has a comparison.
   const moon = 'moon-' + (c === tw ? tw.lang : zh.lang);
@@ -100,9 +103,10 @@ function overview(c, root) {
         <h1>${c.heading[0]}<br><em>${c.heading[1]}</em></h1>
         <p class="intro">${c.intro}</p>
         <div class="actions">
-          <a class="primary" href="#seals">${c.cta} ${icon('down')}</a>
-          <span class="release">${icon('mobile')}${c.soon}</span>
+          ${download}
+          <a class="inklink" href="#seals">${c.cta} ${icon('down')}</a>
         </div>
+        <p class="release">${icon('mobile')}${c.availability}</p>
       </div>
       <figure class="exhibit">
         <div class="stack">${image(first,768,first === 'field' ? 960 : 1024)}</div>
@@ -143,7 +147,12 @@ function overview(c, root) {
   </section>
   <section class="plans">
     <div class="wrap">
-      <div><h2>${c.plans}</h2><p class="small">${c.ios}</p><a class="inklink" href="support.html#pro">${c.more} ${icon('right')}</a></div>
+      <div>
+        <h2>${c.plans}</h2>
+        <p class="small">${c.ios}</p>
+        ${download}
+        <div><a class="inklink" href="support.html#pro">${c.more} ${icon('right')}</a></div>
+      </div>
       <div><h3>${c.free}</h3><p>${c.freeText}</p></div>
       <div><h3>${c.pro}</h3><p>${c.proText}</p></div>
     </div>

@@ -34,7 +34,15 @@ for (const [dir, language] of Object.entries(locales)) {
     assert.ok(html.includes('rel="canonical" href="' + canonical + '"'));
     assert.ok(map.includes('<loc>' + canonical + '</loc>'));
     resource(html.match(/property="og:image" content="([^"]+)"/)[1], file);
+    assert.doesNotMatch(html, /coming soon|即将登陆|即將登陸/i);
+    assert.equal(html.includes('name="apple-itunes-app"'), page === 'index.html', file);
     if (page === 'index.html') {
+      assert.ok(html.includes('name="apple-itunes-app" content="app-id=6845913704"'), file);
+      for (const section of ['hero','plans']) {
+        const area = html.split(`<section class="${section}">`)[1].split('</section>')[0];
+        assert.match(area, /href="https:\/\/apps\.apple\.com\/app\/id6845913704">[^<]*App Store/, file);
+      }
+      assert.ok(html.includes('href="#seals"'), file);
       const eng = language === 'en';
       const expected = [eng ? 'field' : 'winter', 'seal-owner', 'seal-breeze', 'seal-pines',
         'moon-' + (language === 'zh-Hant' ? 'zh-Hant' : 'zh-Hans'), 'book-' + language];

@@ -12,6 +12,8 @@ The public website for [Yifang for iPhone](https://yifangapp.github.io/). GitHub
 
 The original `/en/` addresses also serve English. Their canonical URLs point to the corresponding root pages. The three language versions work without JavaScript. The optional script adds a photo comparison for Moon Gate and email copying on the support page. It also opens the linked answer when visitors follow `support.html#materials` from the gallery or `support.html#pro` from the plans section.
 
+The [App Store listing](https://apps.apple.com/app/id6845913704) uses a storefront-neutral URL. The two download links and Safari Smart App Banner on each overview page use the same numeric Apple ID in `source/build.mjs`. Keep prices and limited-time offers in the store so visitors see the price for their region.
+
 ## Editing
 
 Edit translations in `source/copy.mjs` and shared markup in `source/build.mjs`. Update styles in `assets/style.css` and interactions in `assets/site.js`. From the repository root, run the following with Node.js 20 and Python 3.

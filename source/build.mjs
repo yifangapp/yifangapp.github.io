@@ -22,20 +22,50 @@ const icon = key => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 const link = (url, text) => `<a class="inklink" href="${url}">${text} ${icon('ext')}</a>`;
 const mail = `<a class="mail" href="mailto:${email}">${email}</a>`;
 const join = (arr, render) => arr.map(render).join('\n');
-const route = (dir, page) => site + dir + (page === 'index.html' ? '' : page);
+// Keep /en/ working for older links, but always send new visitors to the root English pages.
+const path = (dir, page) => (dir === 'en/' ? '' : dir) + (page === 'index.html' ? '' : page);
+const route = (dir, page) => site + path(dir, page);
+
+function overviewMetadata(c, directory, canonical) {
+  const languages = locales.map(([loc]) => loc.lang);
+  const graph = [];
+  // Google uses one site name for the whole host. Include it on the duplicate English home too.
+  if (c === en) graph.push({
+    '@type': 'WebSite', name: en.name, alternateName: zh.name, url: site, inLanguage: languages
+  });
+  graph.push({
+    '@type': 'SoftwareApplication', '@id': site + '#app',
+    name: c.name, alternateName: c === en ? zh.name : en.name,
+    url: canonical, description: c.desc, image: site + 'assets/icon.png',
+    applicationCategory: 'MultimediaApplication', operatingSystem: 'iOS 17 or later',
+    inLanguage: languages, downloadUrl: storeUrl,
+    // Free download, optional Pro purchase. No public reviews or ratings on the site.
+    offers: {'@type': 'Offer', price: 0, url: storeUrl}
+  });
+  const schema = JSON.stringify({'@context': 'https://schema.org', '@graph': graph}, null, 2)
+    .replaceAll('<', '\\u003c');
+  const verification = directory === ''
+    ? '<meta name="google-site-verification" content="KBwzMplqeQCXjtBs9cP5wZp1hxdmgKxuiivMbnTKyXQ">\n' : '';
+  return `${verification}<meta name="apple-itunes-app" content="app-id=${appId}">
+<script type="application/ld+json">
+${schema}
+</script>
+`;
+}
 
 function pageHTML(c, directory, page) {
   const pageNo = pages.indexOf(page);
   const root = pageNo === -1 ? '/' : directory ? '../' : '';
-  const canonical = route(directory === 'en/' ? '' : directory, page);
-  const title = [c.title, c.help + ' · ' + c.name, c.privacy + ' · ' + c.name][pageNo] || c.missing;
-  const desc = [c.desc, c.helpIntro, c.privacyIntro][pageNo] || c.missing;
-  const logo = `<a class="wordmark" href="${root}${directory}index.html"><img src="${root}assets/icon.png" alt="" width="42" height="42">${c.name}</a>`;
+  const canonical = route(directory, page);
+  const href = (target, dir = directory) => root + path(dir, target) || './';
+  const title = [c.title, c.helpTitle, c.privacy + ' · ' + c.name][pageNo] || c.missing;
+  const desc = [c.desc, c.helpDesc, c.privacyDesc][pageNo] || c.missing;
+  const logo = `<a class="wordmark" href="${href('index.html')}"><img src="${root}assets/icon.png" alt="" width="42" height="42">${c.name}</a>`;
   const language = `<details class="languages">
     <summary aria-label="${c.languages} · ${c.switch}">${icon('globe')}${c.switch}${icon('more')}</summary>
-    <div>${join(locales, ([loc, dir]) => `<a href="${root}${dir}${pageNo < 0 ? 'index.html' : page}" lang="${loc.lang}" hreflang="${loc.lang}"${loc === c ? ' aria-current="true"' : ''}>${loc.switch}${loc === c ? icon('check') : ''}</a>`)}</div>
+    <div>${join(locales, ([loc, dir]) => `<a href="${href(pageNo < 0 ? 'index.html' : page, dir)}" lang="${loc.lang}" hreflang="${loc.lang}"${loc === c ? ' aria-current="true"' : ''}>${loc.switch}${loc === c ? icon('check') : ''}</a>`)}</div>
   </details>`;
-  const body = pageNo === 0 ? overview(c, root) : pageNo > 0 ? reading(c, root, pageNo === 1) :
+  const body = pageNo === 0 ? overview(c, root, href('support.html')) : pageNo > 0 ? reading(c, root, pageNo === 1) :
       `<main class="wrap absent" id="main"><span class="kicker">404</span><h1>${c.missing}</h1><a class="primary" href="/">${icon('left')} ${c.home}</a></main>`;
   return `<!doctype html>
 <html lang="${c.lang}">
@@ -45,10 +75,11 @@ function pageHTML(c, directory, page) {
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <meta name="theme-color" content="#f8f5ed">
-${pageNo === 0 ? `<meta name="apple-itunes-app" content="app-id=${appId}">\n` : ''}${pageNo < 0 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">
+${pageNo === 0 ? overviewMetadata(c, directory, canonical) : ''}${pageNo < 0 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">
 ${join(locales, ([loc, dir]) => `<link rel="alternate" hreflang="${loc.lang}" href="${route(dir,page)}">`)}
 <link rel="alternate" hreflang="x-default" href="${route('',page)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="${en.name}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${canonical}">
@@ -64,7 +95,7 @@ ${join(locales, ([loc, dir]) => `<link rel="alternate" hreflang="${loc.lang}" hr
 <a class="skip" href="#main">${c.skip}</a>
 <header class="wrap mast">
   ${logo}
-  <nav aria-label="${c.menu}">${join(pages,(p,i) => `<a href="${root}${directory}${p}"${pageNo === i ? ' aria-current="page"' : ''}>${c.nav[i]}</a>`)}</nav>
+  <nav aria-label="${c.menu}">${join(pages,(p,i) => `<a href="${href(p)}"${pageNo === i ? ' aria-current="page"' : ''}>${c.nav[i]}</a>`)}</nav>
   ${language}
 </header>
 ${body}
@@ -72,8 +103,8 @@ ${body}
   <div class="wrap foot">
     ${logo}
     <span>© 2026 Yifang</span>
-    <a href="${root}${directory}support.html">${c.help}</a>
-    <a href="${root}${directory}privacy.html">${c.privacy}</a>
+    <a href="${href('support.html')}">${c.help}</a>
+    <a href="${href('privacy.html')}">${c.privacy}</a>
     <a class="to-top" aria-label="${c.top}" href="#top">${icon('up')}</a>
   </div>
 </footer>
@@ -82,7 +113,7 @@ ${body}
 `.replace(/^ +$\n/gm, "");
 }
 
-function overview(c, root) {
+function overview(c, root, supportUrl) {
   const art = root + 'assets/prints/';
   const download = `<a class="primary download" href="${storeUrl}">${c.download} ${icon('ext')}</a>`;
   const first = c === en ? 'field' : 'winter';
@@ -121,7 +152,7 @@ function overview(c, root) {
       <a class="inklink" href="#gallery">${c.viewPrints} ${icon('down')}</a>
     </div>
     <div class="marks">
-      ${join(['owner','breeze','pines'], (key,i) => `<figure><img src="${art}seal-${key}.webp" width="216" height="216" loading="lazy" alt="${['沈若溪','清風','聽松'][i]}"><figcaption>${c.stamps[i][0]}<small>${c.stamps[i][1]}</small></figcaption></figure>`)}
+      ${join(['owner','breeze','pines'], (key,i) => `<figure><img src="${art}seal-${key}.webp" width="216" height="216" loading="lazy" alt="${c.stamps[i][2]}"><figcaption>${c.stamps[i][0]}<small>${c.stamps[i][1]}</small></figcaption></figure>`)}
     </div>
   </section>
   <section class="collection" id="gallery">
@@ -142,16 +173,16 @@ function overview(c, root) {
         </figure>
       </div>
       <p class="invitation">${c.invitation}</p>
-      <p class="small">${c.galleryNote} <a href="support.html#materials">${c.sources}</a></p>
+      <p class="small">${c.galleryNote} <a href="${supportUrl}#materials">${c.sources}</a></p>
     </div>
   </section>
-  <section class="plans">
+  <section class="plans" id="app">
     <div class="wrap">
       <div>
         <h2>${c.plans}</h2>
         <p class="small">${c.ios}</p>
         ${download}
-        <div><a class="inklink" href="support.html#pro">${c.more} ${icon('right')}</a></div>
+        <div><a class="inklink" href="${supportUrl}#pro">${c.more} ${icon('right')}</a></div>
       </div>
       <div><h3>${c.free}</h3><p>${c.freeText}</p></div>
       <div><h3>${c.pro}</h3><p>${c.proText}</p></div>
@@ -225,6 +256,11 @@ for (const [c, dir] of [...locales, [en, 'en/']]) {
   for (const page of pages) writeFileSync(dir+page, pageHTML(c, dir, page));
 }
 writeFileSync('404.html',pageHTML(en,'','404.html'));
+writeFileSync('robots.txt', `User-agent: *
+Allow: /
+
+Sitemap: ${site}sitemap.xml
+`);
 const xml = locales.flatMap(([,dir])=>pages.map(p=>`  <url><loc>${route(dir,p)}</loc></url>`)).join('\n');
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

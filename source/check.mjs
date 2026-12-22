@@ -6,6 +6,10 @@ import {posix} from 'node:path';
 const read = file => readFileSync(file, 'utf8');
 const base = 'https://yifangapp.github.io/';
 const map = read('sitemap.xml');
+const store = 'https://apps.apple.com/app/id6845913704';
+const urls = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+assert.equal(urls.length, 9, 'Only the three canonical pages per language belong in the sitemap');
+assert.equal(read('robots.txt').trim(), `User-agent: *\nAllow: /\n\nSitemap: ${base}sitemap.xml`);
 const resource = (path, file) => {
   const url = new URL(path, base + file);
   if (url.origin !== new URL(base).origin) return;
@@ -15,10 +19,78 @@ const resource = (path, file) => {
 };
 const locales = {'':'en', 'en/':'en', 'zh-hans/':'zh-Hans', 'zh-hant/':'zh-Hant'};
 const used = new Set();
+const titles = new Set();
+const descriptions = new Set();
+
+function checkSearch(html, file, language, canonical) {
+  const head = html.split('</head>')[0];
+  const one = pattern => {
+    const matches = [...head.matchAll(pattern)];
+    assert.equal(matches.length, 1, file + ' · ' + pattern);
+    assert.ok(matches[0][1].trim(), file);
+    return matches[0][1];
+  };
+  const title = one(/<title>([^<]+)<\/title>/g);
+  const description = one(/<meta name="description" content="([^"]+)">/g);
+  assert.equal(one(/<link rel="canonical" href="([^"]+)">/g), canonical, file);
+  assert.equal(one(/<meta property="og:url" content="([^"]+)">/g), canonical, file);
+  assert.doesNotMatch(head, /noindex|nofollow/i, file);
+  assert.ok(urls.includes(canonical), file);
+  if (!file.startsWith('en/')) {
+    titles.add(title);
+    descriptions.add(description);
+  }
+  const slug = canonical.split('/').pop();
+  const alternates = {en: base + slug, 'zh-Hans': base + 'zh-hans/' + slug,
+    'zh-Hant': base + 'zh-hant/' + slug, 'x-default': base + slug};
+  const links = [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+  assert.equal(links.length, 4, file);
+  assert.deepEqual(Object.fromEntries(links.map(m => m.slice(1))), alternates, file);
+  const switches = [...html.matchAll(/<a href="([^"]+)" lang="([^"]+)" hreflang="([^"]+)"/g)];
+  assert.equal(switches.length, 3, file);
+  for (const [, path, lang, target] of switches) {
+    assert.equal(lang, target, file);
+    assert.equal(new URL(path, base + file).href, alternates[lang], file);
+  }
+  const verify = [...head.matchAll(/<meta name="google-site-verification" content="[A-Za-z0-9_-]+">/g)];
+  assert.equal(verify.length, file === 'index.html' ? 1 : 0, file);
+  const schemas = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(schemas.length, slug ? 0 : 1, file);
+  if (slug) return;
+  const data = JSON.parse(schemas[0][1]);
+  assert.equal(data['@context'], 'https://schema.org');
+  const website = data['@graph'].find(item => item['@type'] === 'WebSite');
+  assert.equal(Boolean(website), language === 'en', file);
+  if (website) {
+    assert.equal(website.url, base);
+    assert.equal(website.name, 'Yifang');
+    assert.equal(website.alternateName, '一方印');
+  }
+  const app = data['@graph'].find(item => item['@type'] === 'SoftwareApplication');
+  assert.ok(app, file);
+  assert.equal(app.name, language === 'en' ? 'Yifang' : '一方印');
+  assert.equal(app.url, canonical);
+  assert.equal(app.description, description);
+  assert.equal(app.downloadUrl, store);
+  assert.deepEqual(app.offers, {'@type': 'Offer', price: 0, url: store});
+  assert.ok(!('aggregateRating' in app || 'review' in app), 'Only publish reviews visible on the page');
+  resource(app.image, file);
+  resource(app['@id'], file);
+}
+
 function check(file) {
   const html = read(file);
   assert.equal(html.match(/<h1>/g)?.length, 1, file);
   for (const [, path] of html.matchAll(/(?:src|href)="([^"]+)"/g)) resource(path, file);
+  for (const [, path] of html.matchAll(/<a [^>]*?href="([^"]+)"/g)) {
+    if (path.startsWith('#')) continue;
+    const url = new URL(path, base + file);
+    url.hash = '';
+    if (url.origin === new URL(base).origin) assert.ok(urls.includes(url.href), file + ' → ' + path);
+  }
+  for (const [image] of html.matchAll(/<img [^>]+>/g)) {
+    assert.match(image, image.includes('assets/icon.png') ? /alt=""/ : /alt="[^"]+"/, file);
+  }
   for (const [, path] of html.matchAll(/<(?:img|script) [^>]*?src="([^"]+)"/g)) {
     assert.equal(new URL(path, base + file).origin, new URL(base).origin);
   }
@@ -31,15 +103,14 @@ for (const [dir, language] of Object.entries(locales)) {
     const html = check(file);
     assert.ok(html.includes('<html lang="' + language + '">'), file);
     const canonical = base + (dir === 'en/' ? '' : dir) + (page === 'index.html' ? '' : page);
-    assert.ok(html.includes('rel="canonical" href="' + canonical + '"'));
-    assert.ok(map.includes('<loc>' + canonical + '</loc>'));
+    checkSearch(html, file, language, canonical);
     resource(html.match(/property="og:image" content="([^"]+)"/)[1], file);
     assert.doesNotMatch(html, /coming soon|即将登陆|即將登陸/i);
     assert.equal(html.includes('name="apple-itunes-app"'), page === 'index.html', file);
     if (page === 'index.html') {
       assert.ok(html.includes('name="apple-itunes-app" content="app-id=6845913704"'), file);
       for (const section of ['hero','plans']) {
-        const area = html.split(`<section class="${section}">`)[1].split('</section>')[0];
+        const area = html.split(`<section class="${section}"`)[1].split('</section>')[0];
         assert.match(area, /href="https:\/\/apps\.apple\.com\/app\/id6845913704">[^<]*App Store/, file);
       }
       assert.ok(html.includes('href="#seals"'), file);
@@ -66,9 +137,11 @@ for (const [dir, language] of Object.entries(locales)) {
       assert.deepEqual(access.map(s=>s.split(' · ')[0]), [studio, cn, studio], file);
       assert.deepEqual(access.map(s=>s.includes('Pro')), [!eng,false,true], file);
       assert.equal(html.match(/class="marks"/g)?.length,1);
-      for (const seal of ['沈若溪','清風','聽松']) assert.ok(html.includes('alt="' + seal + '"'), file);
-      assert.ok(html.includes('href="support.html#pro"'),file);
-      assert.ok(html.includes('href="support.html#materials"'),file);
+      for (const seal of ['沈若溪印','清風','聽松']) assert.match(html, new RegExp('alt="[^"]*' + seal), file);
+      for (const id of ['pro', 'materials']) {
+        const path = html.match(new RegExp('href="([^"]*support.html#' + id + ')"'))?.[1];
+        assert.equal(new URL(path, base + file).href, canonical + 'support.html#' + id, file);
+      }
       assert.doesNotMatch(html, /\bAI\b|artificial intelligence|人工智能|人工智慧/i);
       assert.ok(html.includes('content="' + base + 'assets/share-' + language + '.jpg"'),file);
     } else {
@@ -93,7 +166,11 @@ for (const [dir, language] of Object.entries(locales)) {
     }
   }
 }
-check('404.html');
+assert.equal(titles.size, 9, 'Each canonical page needs a unique title');
+assert.equal(descriptions.size, 9, 'Each canonical page needs a unique description');
+const missing = check('404.html');
+assert.match(missing, /<meta name="robots" content="noindex">/);
+assert.doesNotMatch(missing, /rel="canonical"|google-site-verification|application\/ld\+json/);
 // Unlinked files in the Pages tree are still public. Keep only the samples we display.
 assert.deepEqual(readdirSync('assets/prints').sort(), [...used].sort(), 'Unexpected or missing website artwork');
 assert.ok(!existsSync('assets/art'), 'Remove the old full-size artwork directory');
@@ -102,4 +179,4 @@ assert.deepEqual(readdirSync('assets').filter(f=>f.endsWith('.jpg')).sort(),
 for (const [, path] of read('assets/style.css').matchAll(/url\("(.+?)"\)/g)) {
   assert.ok(existsSync(posix.join('assets',path)), path);
 }
-console.log('Checked 12 localized routes, 404, sitemap, contacts, 3 prints per page and one photo comparison.');
+console.log('Checked 9 canonical pages, 3 English aliases, 404, robots, sitemap, hreflang, metadata, JSON-LD, Google tag, contacts, App Store links and gallery.');

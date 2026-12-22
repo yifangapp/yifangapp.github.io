@@ -6,9 +6,9 @@ The public website for [Yifang for iPhone](https://yifangapp.github.io/). GitHub
 
 | Language | Overview | Support | Privacy |
 | --- | --- | --- | --- |
-| English | [Home](/index.html) | [Support](/support.html) | [Privacy](/privacy.html) |
-| 简体中文 | [首页](/zh-hans/index.html) | [技术支持](/zh-hans/support.html) | [隐私政策](/zh-hans/privacy.html) |
-| 繁體中文 | [首頁](/zh-hant/index.html) | [技術支援](/zh-hant/support.html) | [隱私權政策](/zh-hant/privacy.html) |
+| English | [Home](https://yifangapp.github.io/) | [Support](/support.html) | [Privacy](/privacy.html) |
+| 简体中文 | [首页](https://yifangapp.github.io/zh-hans/) | [技术支持](/zh-hans/support.html) | [隐私政策](/zh-hans/privacy.html) |
+| 繁體中文 | [首頁](https://yifangapp.github.io/zh-hant/) | [技術支援](/zh-hant/support.html) | [隱私權政策](/zh-hant/privacy.html) |
 
 The original `/en/` addresses also serve English. Their canonical URLs point to the corresponding root pages. The three language versions work without JavaScript. The optional script adds a photo comparison for Moon Gate and email copying on the support page. It also opens the linked answer when visitors follow `support.html#materials` from the gallery or `support.html#pro` from the plans section.
 
@@ -24,7 +24,16 @@ node source/check.mjs
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Visit [the local preview](http://127.0.0.1:8000/). Check the language switcher on each page, the gallery slider with touch and keyboard, support contact details, and the privacy effective date. Commit the generated pages and sitemap with their sources. The deployment itself needs no package manager or build service.
+Visit [the local preview](http://127.0.0.1:8000/). Check the language switcher on each page, the gallery slider with touch and keyboard, support contact details, and the privacy effective date. Commit the generated pages, robots.txt and sitemap with their sources. The deployment itself needs no package manager or build service.
+
+## Google Search · P1-11A
+
+Use the [Search Console URL-prefix property](https://search.google.com/search-console?resource_id=https%3A%2F%2Fyifangapp.github.io%2F) for the HTTPS root. Preserve the public verification meta tag in the root homepage generator. This tag loads no scripts and requires no visitor tracking.
+
+* Link to the directory URLs above for campaigns. Keep the three legacy English pages and explicit `index.html` addresses accessible. Their canonical links point to the preferred URLs.
+* [robots.txt](https://yifangapp.github.io/robots.txt) points to the [sitemap](https://yifangapp.github.io/sitemap.xml). Submit `sitemap.xml` once in Search Console. It lists nine canonical URLs. Each page links to the equivalent English, Simplified Chinese and Traditional Chinese pages, with English as the fallback.
+* After a deployment, check the three homepages in URL Inspection. Compare the indexed version and Google's selected canonical with the live page. Request indexing after significant changes if needed. Review impressions, clicks and queries by language once reports populate.
+* The English root and its copy share one site name. The app metadata describes a free iPhone download with optional Pro. The site publishes no app reviews, so the app is ineligible for [Google's software app rich result](https://developers.google.com/search/docs/appearance/structured-data/software-app). Keep ratings out of the markup until genuine reviews are visible on the page.
 
 ## Checking the gallery
 

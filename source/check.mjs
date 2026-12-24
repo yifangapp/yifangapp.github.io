@@ -21,6 +21,7 @@ const locales = {'':'en', 'en/':'en', 'zh-hans/':'zh-Hans', 'zh-hant/':'zh-Hant'
 const used = new Set();
 const titles = new Set();
 const descriptions = new Set();
+const greeting = {en: 'Greeting Card', 'zh-Hans':'祝笺', 'zh-Hant':'祝箋'};
 
 function checkSearch(html, file, language, canonical) {
   const head = html.split('</head>')[0];
@@ -71,6 +72,8 @@ function checkSearch(html, file, language, canonical) {
   assert.equal(app.name, language === 'en' ? 'Yifang' : '一方印');
   assert.equal(app.url, canonical);
   assert.equal(app.description, description);
+  assert.equal(app.softwareVersion, '1.0.1');
+  assert.ok(description.toLowerCase().includes(greeting[language].toLowerCase()), file);
   assert.equal(app.downloadUrl, store);
   assert.deepEqual(app.offers, {'@type': 'Offer', price: 0, url: store});
   assert.ok(!('aggregateRating' in app || 'review' in app), 'Only publish reviews visible on the page');
@@ -89,7 +92,9 @@ function check(file) {
     if (url.origin === new URL(base).origin) assert.ok(urls.includes(url.href), file + ' → ' + path);
   }
   for (const [image] of html.matchAll(/<img [^>]+>/g)) {
-    assert.match(image, image.includes('assets/icon.png') ? /alt=""/ : /alt="[^"]+"/, file);
+    // Thumbnails repeat the adjacent button labels and full print descriptions.
+    const decorative = image.includes('assets/icon.png') || image.includes('class="card-thumb"');
+    assert.match(image, decorative ? /alt=""/ : /alt="[^"]+"/, file);
   }
   for (const [, path] of html.matchAll(/<(?:img|script) [^>]*?src="([^"]+)"/g)) {
     assert.equal(new URL(path, base + file).origin, new URL(base).origin);
@@ -107,6 +112,10 @@ for (const [dir, language] of Object.entries(locales)) {
     resource(html.match(/property="og:image" content="([^"]+)"/)[1], file);
     assert.doesNotMatch(html, /coming soon|即将登陆|即將登陸/i);
     assert.equal(html.includes('name="apple-itunes-app"'), page === 'index.html', file);
+    if (page !== 'privacy.html') {
+      assert.match(html, language === 'en' ? /24 layouts[^<]*7 English and 6 Chinese/ : /24 款[^<]*中文 6 款、英文 7 款/, file);
+      assert.doesNotMatch(html, /23 (layouts|款)|21 (designs|款共用)|25 (distinct|款)/, file);
+    }
     if (page === 'index.html') {
       assert.ok(html.includes('name="apple-itunes-app" content="app-id=6845913704"'), file);
       for (const section of ['hero','plans']) {
@@ -122,7 +131,17 @@ for (const [dir, language] of Object.entries(locales)) {
       for (const name of expected) used.add(name + '.webp');
       assert.ok(html.indexOf('id="seals"') < html.indexOf('id="gallery"'), file);
       assert.match(html, /120/);
-      assert.match(html, /23/);
+      const cards = html.split('<section id="greetings"')[1].split('</section>')[0];
+      assert.ok(html.includes('href="#greetings"'), file);
+      assert.ok(cards.includes('18') && cards.includes('support.html#greeting'), file);
+      const keys = ['gift','midnight','reunion','birthday'];
+      assert.deepEqual([...cards.matchAll(/aria-controls="print-([^"]+)"/g)].map(m => m[1]), keys, file);
+      for (const key of keys) {
+        const name = key + '-' + language + '.webp';
+        assert.ok(cards.includes(`id="print-${key}" src="${dir ? '../' : ''}assets/prints/${name}"`), file);
+        assert.equal(cards.split(name).length, 3, file);
+        used.add(name);
+      }
       assert.doesNotMatch(html, /data-view=|data-dir=|id="catalog"|assets\/art\//);
       assert.equal(html.match(/aria-haspopup="dialog"/g)?.length, 1, file);
       assert.match(html, /moon-[^"]+\.webp"[^>]*>\s*<button class="compare/);
@@ -138,7 +157,7 @@ for (const [dir, language] of Object.entries(locales)) {
       assert.deepEqual(access.map(s=>s.includes('Pro')), [!eng,false,true], file);
       assert.equal(html.match(/class="marks"/g)?.length,1);
       for (const seal of ['沈若溪印','清風','聽松']) assert.match(html, new RegExp('alt="[^"]*' + seal), file);
-      for (const id of ['pro', 'materials']) {
+      for (const id of ['pro', 'materials', 'greeting']) {
         const path = html.match(new RegExp('href="([^"]*support.html#' + id + ')"'))?.[1];
         assert.equal(new URL(path, base + file).href, canonical + 'support.html#' + id, file);
       }
@@ -147,7 +166,10 @@ for (const [dir, language] of Object.entries(locales)) {
     } else {
       assert.ok(html.includes('mailto:yifangyin.support@proton.me'));
       if (page === 'support.html') {
-        assert.equal(html.match(/class="faq"/g)?.length,14);
+        assert.equal(html.match(/class="faq"/g)?.length,16);
+        const guide = html.match(/<details class="faq" id="greeting">([\s\S]*?)<\/details>/)?.[1];
+        assert.ok(guide?.includes(greeting[language]) && guide.includes('18') && guide.includes('1080'), file);
+        assert.match(html, /Write another|再写一张|再寫一張/, file);
         const materials = html.match(/<details class="faq" id="materials">([\s\S]*?)<\/details>/)?.[1];
         const origin = {en: 'artificial intelligence', 'zh-Hans': '人工智能', 'zh-Hant': '人工智慧'};
         assert.ok(materials?.includes(origin[language]), file);
@@ -155,10 +177,10 @@ for (const [dir, language] of Object.entries(locales)) {
         assert.ok(comparison, file);
         const parts = [...comparison.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>/g)];
         assert.equal(parts.length, 4, file);
-        for (const word of ['120','zhulu','21','25','Field Note','Deckled Paper','Daybook','Moon Gate','Octagonal Window','Postcard']) {
+        for (const word of ['120','zhulu','22','26','Field Note','Deckled Paper','Daybook','Moon Gate','Octagonal Window','Postcard','Greeting Card']) {
           assert.ok(html.includes(word), file + ' · ' + word);
         }
-        assert.deepEqual(parts[0][2].match(/\d+/g).sort(), ['1', '1080', '23', '3', '5', '6'], file);
+        assert.deepEqual(parts[0][2].match(/\d+/g).sort(), ['1', '1080', '24', '3', '6', '7'], file);
         for (const [i, terms] of [['PNG'], ['Pro', '2160'], ['2–9', '2048', 'PNG'], ['Pro']].entries()) {
           for (const term of terms) assert.ok(parts[i][0].includes(term), file + ' · ' + term);
         }

@@ -10,7 +10,7 @@ The public website for [Yifang for iPhone](https://yifangapp.github.io/). GitHub
 | 简体中文 | [首页](https://yifangapp.github.io/zh-hans/) | [技术支持](/zh-hans/support.html) | [隐私政策](/zh-hans/privacy.html) |
 | 繁體中文 | [首頁](https://yifangapp.github.io/zh-hant/) | [技術支援](/zh-hant/support.html) | [隱私權政策](/zh-hant/privacy.html) |
 
-The original `/en/` addresses also serve English. Their canonical URLs point to the corresponding root pages. The three language versions work without JavaScript. The optional script adds a photo comparison for Moon Gate and email copying on the support page. It also opens the linked answer when visitors follow `support.html#materials` from the gallery or `support.html#pro` from the plans section.
+The original `/en/` addresses also serve English. Their canonical URLs point to the corresponding root pages. The three language versions work without JavaScript. The optional script adds a photo comparison for Moon Gate, a greeting card picker and email copying on the support page. It also opens the linked answer for `support.html#greeting`, `support.html#materials` and `support.html#pro`.
 
 The [App Store listing](https://apps.apple.com/app/id6845913704) uses a storefront-neutral URL. The two download links and Safari Smart App Banner on each overview page use the same numeric Apple ID in `source/build.mjs`. Keep prices and limited-time offers in the store so visitors see the price for their region.
 
@@ -37,11 +37,13 @@ Use the [Search Console URL-prefix property](https://search.google.com/search-co
 
 ## Checking the gallery
 
-Each homepage shows three works signed with the same Shen Ruoxi name seal. The opening print is Field Note in English and Major Snow in Chinese. Moon Gate uses a Chinese inscription in every locale. Ex Libris follows the selected language. Only Moon Gate, a free layout, offers a photo comparison. The adjacent type samples show a name seal in white and two art names in red.
+The opening print is Field Note in English and Major Snow in Chinese. Moon Gate uses a Chinese inscription in every locale. Ex Libris follows the selected language. Only Moon Gate, a free layout, offers a photo comparison. The adjacent type samples show a name seal in white and two art names in red.
 
 Use web previews from the native renderer in `assets/prints/`. Render the first print at 768 px wide, the two smaller prints at 648 px, and seal impressions at 216 px. For the comparison, keep only a scaled 648 px copy of the bamboo photo. Keep all other source images and unselected pieces outside the public repository. The checker flags unused prints. Update the three 1200 × 630 sharing cards with the headline and featured print when those change.
 
-The 1.0 gallery lists 23 layouts per studio, including 21 shared designs. There are 25 distinct layouts across both studios. Before changing these counts or the free export lists, verify them against the current app catalog. Run the route checks again after regenerating the site.
+The `#greetings` section uses four localized 864 px wide WebP previews rendered with YinKit. Christmas, New Year and Reunion use the Gift, GreetingNewYear and GreetingReunion photos. Birthday uses the strawberry cake from the design sample set. The thumbnail buttons reuse the same files. The initial example follows the visitor’s local date, showing Christmas from December 15 through 25, fireworks from December 26 through January 5, and Birthday otherwise. The four prints are available year-round and appear together without JavaScript.
+
+Version 1.0.1 has 24 layouts per studio, including 22 shared designs and 26 distinct layouts. Six Chinese layouts and seven English layouts have free standard export. Before changing these counts or the free export lists, verify them against the app catalog. Keep the JSON-LD software version in sync with the public release. Run the route checks again after regenerating the site.
 
 ## Credits
 

@@ -38,7 +38,7 @@ function overviewMetadata(c, directory, canonical) {
     name: c.name, alternateName: c === en ? zh.name : en.name,
     url: canonical, description: c.desc, image: site + 'assets/icon.png',
     applicationCategory: 'MultimediaApplication', operatingSystem: 'iOS 17 or later',
-    inLanguage: languages, downloadUrl: storeUrl,
+    inLanguage: languages, downloadUrl: storeUrl, softwareVersion: '1.0.1',
     // Free download, optional Pro purchase. No public reviews or ratings on the site.
     offers: {'@type': 'Offer', price: 0, url: storeUrl}
   });
@@ -88,14 +88,15 @@ ${join(locales, ([loc, dir]) => `<link rel="alternate" hreflang="${loc.lang}" hr
 <meta property="og:image:height" content="630">`}
 <link rel="icon" href="${root}assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/icon.png">
-<link rel="stylesheet" href="${root}assets/style.css?v=7">
-<script defer src="${root}assets/site.js?v=6"></script>
+<link rel="stylesheet" href="${root}assets/style.css?v=8">
+<script defer src="${root}assets/site.js?v=7"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">${c.skip}</a>
 <header class="wrap mast">
   ${logo}
-  <nav aria-label="${c.menu}">${join(pages,(p,i) => `<a href="${href(p)}"${pageNo === i ? ' aria-current="page"' : ''}>${c.nav[i]}</a>`)}</nav>
+  <nav aria-label="${c.menu}">${join(pages,(p,i) => `<a href="${href(p)}"${pageNo === i ? ' aria-current="page"' : ''}>${c.nav[i]}</a>` +
+    (i === 0 ? `<a href="${pageNo === 0 ? '' : href('index.html')}#greetings">${c.cards.nav}</a>` : ''))}</nav>
   ${language}
 </header>
 ${body}
@@ -111,6 +112,28 @@ ${body}
 </body>
 </html>
 `.replace(/^ +$\n/gm, "");
+}
+
+function greetings(c, art, supportUrl) {
+  const cards = c.cards;
+  const occasions = ['gift', 'midnight', 'reunion', 'birthday'];
+  const src = key => `${art}${key}-${c.lang}.webp`;
+  return `<section id="greetings" aria-labelledby="greeting-title">
+    <div class="wrap greetings">
+      <div class="greeting-copy">
+        <p class="kicker">${cards.label} · ${c.exportLabels[0]}</p>
+        <h2 id="greeting-title">${cards.heading[0]}${c === en ? ' ' : ''}<em>${cards.heading[1]}</em></h2>
+        <p>${cards.text}</p>
+      </div>
+      <div class="card-prints" aria-live="polite" aria-atomic="true">
+        ${join(occasions, key => `<img id="print-${key}" src="${src(key)}" width="864" height="${key === 'birthday' ? 1080 : 880}" loading="lazy" alt="${cards[key][1]}">`)}
+      </div>
+      <div class="card-picker enhanced" role="group" aria-label="${cards.choose}">
+        ${join(occasions, key => `<button type="button" aria-controls="print-${key}"><span><img class="card-thumb" loading="lazy" src="${src(key)}" width="864" height="${key === 'birthday' ? 1080 : 880}" alt=""></span>${cards[key][0]}</button>`)}
+      </div>
+      <a class="inklink" href="${supportUrl}#greeting">${cards.help} ${icon('right')}</a>
+    </div>
+  </section>`;
 }
 
 function overview(c, root, supportUrl) {
@@ -176,6 +199,7 @@ function overview(c, root, supportUrl) {
       <p class="small">${c.galleryNote} <a href="${supportUrl}#materials">${c.sources}</a></p>
     </div>
   </section>
+  ${greetings(c, art, supportUrl)}
   <section class="plans" id="app">
     <div class="wrap">
       <div>

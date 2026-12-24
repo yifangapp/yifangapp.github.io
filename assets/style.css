@@ -195,6 +195,52 @@ h1 {font-size:clamp(58px,6.6vw,103px)}
 .marks figure {display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
 .marks figcaption {display:grid;grid-row:span 2;grid-template-rows:subgrid}
 .marks small {display:block;font:400 14px/1.7 "DM Sans",sans-serif;color:var(--muted);margin-top:5px}
+/* A set of photo greetings. Each print keeps the full native export, including the seal. */
+#greetings {
+  border-top:1px solid var(--rule);
+  background:linear-gradient(120deg,#f2e7d648 32%,#e7dac38a 72%,#e0caa957);
+}
+.greetings {
+  display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);
+  grid-template-rows:auto auto auto;gap:24px 7%;align-items:center;
+  padding-block:clamp(68px,6.7vw,110px);
+}
+.greeting-copy {align-self:end}
+.greeting-copy h2 {margin:18px 0 16px;text-wrap:balance;font-size:clamp(32px,3.85vw,60px)}
+.greeting-copy h2:lang(en) {word-spacing:.045em}
+.greeting-copy h2 em {display:block}
+.greeting-copy p:last-child {max-width:27em;text-wrap:pretty}
+.greetings .inklink {grid-column:1;align-self:start;justify-self:start;min-height:44px}
+.card-prints {
+  grid-column:2;grid-row:1/-1;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:20px;
+}
+.card-prints img {
+  box-shadow:0 1px 3px #42281430,3px 9px 15px #4327151f,14px 25px 36px #442a1624;
+}
+.card-prints img[hidden] {display:none}
+.interactive .card-prints {
+  width:min(94%,494px);aspect-ratio:54/55;justify-self:center;position:relative;
+  display:grid;grid-template-columns:100%;grid-template-rows:100%;place-items:center;isolation:isolate;
+}
+.interactive .card-prints::before {
+  content:"";position:absolute;inset:3% 2%;z-index:-1;transform:rotate(5deg);
+  background:linear-gradient(#e7d1ad75,#ddbe8b52),url("paper.webp") center/cover;
+  border:1px solid #ac845744;box-shadow:1px 5px 15px #50312014;
+}
+.interactive .card-prints img {height:100%;width:auto;transform:rotate(-2.5deg)}
+.interactive .card-prints:has(#print-birthday:not([hidden]))::before {inset:3% 10%}
+.card-picker {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,21px);max-width:406px}
+.card-picker button {font-size:14px;line-height:1.4;color:var(--muted);font-weight:500}
+.card-picker span {
+  display:block;aspect-ratio:3/2;overflow:hidden;position:relative;
+  margin:4px 0 10px;box-shadow:0 2px 4px #42281429;
+}
+.card-picker img {position:absolute;max-width:none;width:118%;left:-9%;top:-9%;transition:transform .18s}
+.card-picker [aria-controls="print-birthday"] img {width:130%;left:-15%;top:-42%}
+.card-picker [aria-pressed="true"] {color:var(--red)}
+.card-picker [aria-pressed="true"] span {outline:2px solid var(--red);outline-offset:3px}
+@media (hover:hover) { .card-picker button:hover img {transform:scale(1.06)} }
 .plans .wrap {display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6%}
 .plans h2 {font-size:clamp(38px,3.25vw,54px);margin-bottom:10px}
 .plans h3 {margin-bottom:18px}
@@ -339,6 +385,8 @@ article section:target h2 {color:var(--red)}
   .marks {max-width:630px;width:100%;margin:auto}
   .plans .wrap {grid-template-columns:1fr 1fr;gap:40px}
   .plans .wrap>div:first-child {grid-column:1/-1}
+  .greetings {column-gap:4%;row-gap:16px}
+  .card-picker button {font-size:13px}
   .columns {margin:58px auto 68px;grid-template-columns:27% minmax(0,1fr);gap:5%}
   .faq summary {font-size:17px}
   .foot {gap:20px}
@@ -363,6 +411,16 @@ article section:target h2 {color:var(--red)}
   .editions {gap:5%;margin:30px 0 36px}
   .editions figcaption {margin-top:36px}
   .collection,.seals,.plans {padding-block:54px}
+  .greetings {grid-template-columns:100%;grid-template-rows:auto;text-align:center;justify-items:center;gap:24px;padding-block:48px 36px}
+  .greeting-copy .kicker {justify-content:center}
+  .greeting-copy .kicker::after {content:"";width:34px;height:1px;background:currentColor}
+  .greeting-copy h2 {margin:14px 0 10px;font-size:clamp(30px,8vw,40px)}
+  :lang(zh) .greeting-copy h2 {font-size:clamp(25px,7vw,33px)}
+  :lang(zh) .greeting-copy h2 em {display:inline}
+  .greeting-copy p:last-child {max-width:25em;text-wrap:balance}
+  .card-prints,.interactive .card-prints {grid-area:auto;width:min(88%,380px);margin-block:10px}
+  .greetings .inklink {justify-self:center;margin-top:-10px}
+  .card-picker {width:min(98%,360px);gap:14px}
   .seals {text-align:left}
   .seals p {margin-left:0}
   .caption,:lang(zh) .caption {font-size:21px}
@@ -422,11 +480,22 @@ article section:target h2 {color:var(--red)}
   .mail {font-size:16px}
   .faq summary {padding:18px 0;gap:12px}
 }
+@media(max-width:425px) {
+  .mast,.mast nav {gap:10px}
+  .mast nav a {font-size:13px}
+  .mast .wordmark:lang(zh) {font-size:20px}
+  .languages summary svg:last-child {display:none}
+  .languages summary {justify-content:center;min-width:32px}
+  .languages summary svg:first-child {margin:0}
+}
 @media(max-width:400px) {
   .actions .download:lang(en) svg {display:none}
+  .card-picker {gap:10px}
+  .card-picker button:lang(en) {font-size:clamp(11px,3.35vw,13px)}
 }
 @media(max-width:370px) {
   .mast,.mast nav {gap:9px}
+  .mast nav a:last-child {display:none}
   .wordmark {font-size:25px}
   .mast nav a {font-size:13px}
   .actions {column-gap:10px}
@@ -434,7 +503,6 @@ article section:target h2 {color:var(--red)}
   .release svg {display:none}
   .caption {font-size:17px}
   .switch-view small {font-size:11px}
-  .languages summary svg:last-child {display:none}
   .foot {gap:12px 10px}
   .foot span {font-size:12px}
 }

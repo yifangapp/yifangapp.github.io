@@ -14,14 +14,36 @@ languages.addEventListener('focusout', e => {
   if (e.relatedTarget && !languages.contains(e.relatedTarget)) languages.open = false;
 });
 
-// Keep both support links usable as ordinary anchors without JavaScript.
+// These support links also work as ordinary anchors without JavaScript.
 function showAnswer() {
   const answer = location.hash === '#pro' ? document.querySelector('#pro details')
-    : location.hash === '#materials' ? document.getElementById('materials') : null;
-  if (answer) answer.open = true;
+    : document.getElementById(location.hash.slice(1));
+  if (answer?.matches('details.faq')) answer.open = true;
 }
 showAnswer();
 window.addEventListener('hashchange', showAnswer);
+
+// Keep every print visible without JavaScript. The date only picks the initial example.
+const picker = document.querySelector('.card-picker');
+if (picker) {
+  const buttons = [...picker.querySelectorAll('button')];
+  function selectPrint(id) {
+    for (const button of buttons) {
+      const target = button.getAttribute('aria-controls');
+      button.setAttribute('aria-pressed', String(target === id));
+      document.getElementById(target).hidden = target !== id;
+    }
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => selectPrint(button.getAttribute('aria-controls')));
+  }
+  const today = new Date();
+  const day = (today.getMonth() + 1) * 100 + today.getDate();
+  selectPrint(day >= 1215 && day <= 1225 ? 'print-gift'
+    : day >= 1226 || day <= 105 ? 'print-midnight' : 'print-birthday');
+  picker.closest('.greetings').classList.add('interactive');
+  picker.classList.remove('enhanced');
+}
 
 const copy = document.querySelector('.copy');
 if (copy && navigator.clipboard?.writeText) {

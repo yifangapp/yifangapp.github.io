@@ -2,9 +2,9 @@ export const en = {
   lang: "en", name: "Yifang", switch: "English",
   nav: ["Overview", "Support", "Privacy"], privacy: "Privacy policy", menu: "Menu", languages: "Language", skip: "Skip to content", top: "Back to top",
   title: "Yifang – Chinese Name Seals for iPhone",
-  desc: "Make a Chinese name seal on your iPhone and sign photos in red ink. Enter Chinese characters or choose from 120 art names with pinyin and English meanings.",
+  desc: "Make a Chinese name seal on your iPhone. Sign photos and greeting cards in red ink. Use your name or choose from 120 art names with pinyin and English meanings.",
   helpTitle: "Yifang Support – Seals, photo exports and Pro purchases",
-  helpDesc: "Learn how to make a seal without a Chinese keyboard, transfer seals to a new iPhone, export photos and restore Yifang Pro.",
+  helpDesc: "Make a seal without a Chinese keyboard, write a photo greeting card, export a print or restore your Yifang Pro purchase.",
   privacyDesc: "See how Yifang processes photos and seals on your iPhone, where drafts and backups are stored, and how to delete your data or contact us.",
   eyebrow: "Chinese seals for iPhone", heading: ["A seal of", "your own."],
   intro: "Carve a name in Chinese characters or choose one by meaning. Press your seal onto a photo, then keep it for the next story.",
@@ -17,6 +17,15 @@ export const en = {
     ["Fresh Breeze", "Qīngfēng", "The art name 清風 in red seal script."],
     ["Listening to the Pines", "Tīngsōng", "The art name 聽松 in red seal script."]
   ],
+  cards: {
+    nav: "Cards", label: "Greeting cards", heading: ["A photo. A few words.", "Your seal."],
+    text: "Choose a photo that means something to you both. Pick one of 18 greetings or write your own. Try a Chinese heading with a message in English.",
+    help: "How to make a card", choose: "Choose a greeting card to preview",
+    gift: ["Christmas", "A gift by the tree. The one under the tree is yours. Merry Christmas."],
+    midnight: ["New Year", "Fireworks over the bay. Wish you were here for the fireworks. Happy New Year."],
+    reunion: ["Reunion", "Dumplings at a family dinner. Wishing everyone at home good health. The Chinese heading 岁岁平安 wishes peace year after year."],
+    birthday: ["Birthday", "Strawberry cake with one slice cut. The first slice is yours. Happy birthday."]
+  },
   gallery: ["One seal.", "Many stories."],
   story: "A walk through bamboo. A cat asleep on a book. Look for Shen Ruoxi’s seal on both.",
   invitation: "Your photos will tell a different story.",
@@ -30,7 +39,7 @@ export const en = {
     book: ["Ex Libris", "A cat asleep on a stack of books, above Shen Ruoxi’s name and seal."]
   },
   features: "Free & Pro", plans: "Keep your first seal", free: "Free", pro: "Yifang Pro",
-  freeText: "Carve a square seal, make a seal card and sign your photos. Keep 3 seals and 1 signature style. Try all 23 layouts in each studio. Export 6 English and 5 Chinese layouts as shown at 1080 px on the short side.",
+  freeText: "Carve a square seal, make a seal card and sign your photos. Keep 3 seals and 1 signature style. Try all 24 layouts in each studio. Export 7 English and 6 Chinese layouts as shown at 1080 px on the short side.",
   proText: "Pay once for both studios. Keep unlimited seals, choose more shapes and inks, and save multiple signature styles. Export every current layout as shown, at up to 2160 px on the short side. No subscription.",
   more: "Compare features", ios: "For iPhone · iOS 17 or later",
   help: "Support", helpIntro: "Find a draft, save a print, or get help with a purchase.",
@@ -38,6 +47,8 @@ export const en = {
   mailText: "Tell us what happened, which iPhone and iOS version you use, and what you expected. Please leave out passwords, payment details and private photos.",
   topics: [
     ["Photos & prints", [
+      ["How do I make a greeting card for free?", "Open the card on the home screen or choose Greeting Card in the template gallery. Pick a photo. Tap Choose a wish for 18 messages, or write your own. Try an English message under a Chinese heading. Plain, Red, Pine and Indigo are all free. Use a square seal in cinnabar or leave the seal off to export a PNG at 1080 px on the short side.", "greeting"],
+      ["Can I use the same photo for another card?", "After saving or sharing, tap Write another. Write a new message, then check the heading and signature before you send it. The first card stays in Drafts."],
       ["How do I keep the whole photo in the frame?", "Open Browse templates → Try my photo. After choosing your photo, turn on Full photo. This shows layouts that keep the whole image. To compare layouts, tap Pin on one, open another and tap Compare."],
       ["Why won’t my photo open?", "Open it in Photos and wait for the full image to load, especially if it’s stored in iCloud. Go back to Yifang and select it again. You can cancel a slow import and keep editing your current print."],
       ["Why can’t I save to Photos?", "In iOS Settings, allow Yifang to add photos. Check that you have space, then try again. You can also choose Share and save the PNG to Files."],
@@ -52,12 +63,12 @@ export const en = {
     ]],
     ["Yifang Pro", [
       ["What’s free, and what does Pro add?", [
-        ["Free", "Carve a square seal in cinnabar red, make seal cards and sign photos. Save 3 seals and 1 signature style. Both studios offer 23 layouts to try and save as drafts. Export 6 English and 5 Chinese layouts as shown, with 1080 px on the short side of the PNG."],
+        ["Free", "Carve a square seal in cinnabar red, make seal cards and sign photos. Save 3 seals and 1 signature style. Both studios offer 24 layouts to try and save as drafts. Export 7 English and 6 Chinese layouts as shown, with 1080 px on the short side of the PNG."],
         ["Yifang Pro", "Pay once for both studios. There’s no subscription. Keep unlimited seals, carve round and oval seals, choose more inks and save multiple signature styles. Export every current template as shown, including both views of the hanging scroll. High-resolution exports are 2160 px on the short side."],
         ["More Pro tools in the Chinese studio", "Use extra papers, album pages, hanging scrolls, large titles and built-in motto seals. Export a framed wall view or a batch of 2–9 photos. You can also save a seal as a transparent 2048 px PNG to use in other apps."],
         ["More templates", "We plan to add more templates in future updates. Check the template gallery to see which designs you can export for free and which require Pro."]
       ]],
-      ["Which layouts can I export for free?", "In the English studio, choose Moon Gate, Octagonal Window, Deckled Paper, Field Note, Postcard or Daybook. The Chinese studio offers 月窗, 八角窗, 横笺, 素笺 and 毛边小笺. Look for the Free filter. The two studios share 21 designs, for 25 distinct layouts in all."],
+      ["Which layouts can I export for free?", "In the English studio, choose Moon Gate, Octagonal Window, Deckled Paper, Field Note, Postcard, Daybook or Greeting Card. The Chinese studio offers 月窗, 八角窗, 横笺, 素笺, 毛边小笺 and 祝笺. Look for the Free filter. The two studios share 22 designs, for 26 distinct layouts in all."],
       ["Can I keep a draft if I use a Pro layout?", "Yes. You can save the draft, or export a copy using a free layout. Check the crop and wording in the copy first. Four Seasons uses four photos for the Pro print. Choose one photo for its free copy. Your original draft stays editable."],
       ["How do I restore Pro?", "Sign in to the App Store with the Apple Account you used to buy Pro. In Yifang, open Settings and choose Restore Purchases. If Pro is already active, you’re all set. Restoring purchases does not transfer local drafts, styles or seals."],
       ["What if the price or purchase is missing?", "Check your connection and retry loading the price. If Apple already charged you, try Restore Purchases before buying again. You can continue using the free tools while the store is unavailable."]
@@ -81,9 +92,9 @@ export const zh = {
   lang: "zh-Hans", name: "一方印", switch: "简体中文",
   nav: ["首页", "技术支持", "隐私政策"], privacy: "隐私政策", menu: "菜单", languages: "切换语言", skip: "跳至正文", top: "回到顶部",
   title: "一方印 Yifang · 在 iPhone 上刻姓名章，给照片落款",
-  desc: "用自己的中文名字刻一方篆书印章，或从 120 个雅号里选一个。给照片题字、钤印、装裱，把印章留在印匣里，下次接着用。刻印在本机完成，无需注册。",
+  desc: "用自己的中文名字刻一方篆书印章，或从 120 个雅号里选一个。给照片题字、钤印、装裱，也能用「祝笺」做一张中英双语贺卡。刻印在本机完成，无需注册。",
   helpTitle: "一方印技术支持 · 刻印、照片导出与恢复购买",
-  helpDesc: "了解如何用一方印刻姓名章、查找草稿、导出照片、将印章迁移到新 iPhone，以及如何恢复一方印 Pro 购买。",
+  helpDesc: "了解如何刻姓名章、用照片写祝笺、查找草稿、免费导出作品，以及如何迁移印章和恢复一方印 Pro 购买。",
   privacyDesc: "了解一方印如何在 iPhone 上处理照片、题字和印章，草稿与备份保存在哪里，以及如何删除本机数据或联系我们。",
   eyebrow: "姓名章与照片落款", heading: ["刻一方印，", "给生活落款。"],
   intro: "刻下自己的姓名，或从山水草木间挑一个雅号。今天盖在窗前的一杯茶旁，明天落在远行的照片上。",
@@ -96,6 +107,15 @@ export const zh = {
     ["清风", "雅号 · 朱文", "朱文篆书「清風」二字。"],
     ["听松", "雅号 · 朱文", "朱文篆书「聽松」二字。"]
   ],
+  cards: {
+    nav: "祝笺", label: "祝笺", heading: ["把祝福，", "写在照片上。"],
+    text: "挑一张你们都记得的照片。写几句心里话，或从 18 条祝福语里选一句，再盖上自己的印。",
+    help: "如何写一张祝笺", choose: "选择祝笺样片",
+    gift: ["圣诞", "窗边的礼物。树下那一份，留给你。圣诞快乐。"],
+    midnight: ["元旦", "海湾上空的烟花。零点的烟花，想和你看。新年快乐。"],
+    reunion: ["团圆", "一桌热饺子。新的一年，愿家里人都好。岁岁平安。"],
+    birthday: ["生日", "切好的草莓蛋糕。第一块蛋糕，留给你。生日快乐。"]
+  },
   gallery: ["一方印，", "许多故事。"],
   story: "走过的竹径，读到一半的书，落款都是「沈若溪」。",
   invitation: "换上你的照片，便是另一番风景。",
@@ -109,7 +129,7 @@ export const zh = {
     book: ["藏书票", "橘猫枕着书睡着了，藏书票下方是沈若溪的署名与朱印。"]
   },
   features: "免费与 Pro", plans: "从第一方印开始", free: "免费版", pro: "一方印 Pro",
-  freeText: "刻一枚朱砂方印，做成印蜕卡，或给照片落款。印匣可存 3 方印，另可存 1 套常用款。中英文各 23 款都能试排，中文 5 款、英文 6 款可按原样导出，短边 1080 像素。",
+  freeText: "刻一枚朱砂方印，做成印蜕卡，或给照片落款。印匣可存 3 方印，另可存 1 套常用款。中英文各 24 款都能试排，中文 6 款、英文 7 款可按原样导出，短边 1080 像素。",
   proText: "一次购买，中英文共用，无需订阅。印匣不限数量，可选更多印形和印色，保存多套常用款。当前所有模板均可按原样导出，照片可选短边 2160 像素的高清版本。",
   more: "查看权益详情", ios: "适用于搭载 iOS 17 或更高版本的 iPhone",
   help: "技术支持", helpIntro: "找回草稿、保存作品，或了解如何恢复购买。",
@@ -117,6 +137,8 @@ export const zh = {
   mailText: "请简单说明操作步骤、遇到的问题和预期效果，附上 iPhone 型号与 iOS 版本。请勿发送密码、付款信息或私人照片。",
   topics: [
     ["照片与导出", [
+      ["怎样免费做一张祝笺？", "点首页的应景祝笺，或在模板库选「祝笺」，换上自己的照片。点「精选祝福语」从 18 条里挑一句，也可以自己题写，试试中文题签配英文正文。素页、朱红、松绿、黛蓝四种纸色都免费。用朱砂方印或不盖印，就能免费导出短边 1080 像素的 PNG。", "greeting"],
+      ["想用同一张照片给另一个人写祝福，怎么办？", "保存或分享后点「再写一张」，写下新的祝福，再核对题签和署名。上一张会留在草稿里。"],
       ["怎样保留合照里的每一个人？", "打开「模板」，点「用我的照片试排」。选好照片后打开「只看全图」，就能筛出保留完整画面的款式。在一款的预览中点「固定对比」，再打开另一款点「对比」。"],
       ["选了照片却一直打不开，怎么办？", "先到系统「照片」中打开原图，等它加载完成，尤其是只存放在 iCloud 的照片。回到一方印再选一次。等待时也可以取消导入，继续编辑原作。"],
       ["作品存不到相册怎么办？", "在系统设置中允许一方印添加照片，检查设备可用空间后重试。也可以点「分享」，把 PNG 存到「文件」。"],
@@ -131,12 +153,12 @@ export const zh = {
     ]],
     ["一方印 Pro", [
       ["免费版能做什么？Pro 多了什么？", [
-        ["免费版", "可刻朱砂方印、制作印蜕卡、给照片落款，保存 3 方印和 1 套常用款。中英文工作台各有 23 款模板，都能试排、存草稿。中文 5 款、英文 6 款可免费按原样导出 PNG，短边 1080 像素。"],
+        ["免费版", "可刻朱砂方印、制作印蜕卡、给照片落款，保存 3 方印和 1 套常用款。中英文工作台各有 24 款模板，都能试排、存草稿。中文 6 款、英文 7 款可免费按原样导出 PNG，短边 1080 像素。"],
         ["一方印 Pro", "一次购买，中英文工作台共用，无需订阅。印匣不限数量，可刻圆印、椭圆印，选用更多印色，保存多套常用款。当前全部模板都能按原样导出，英文挂轴可选两种展示方式。高清导出的短边为 2160 像素。"],
         ["中文工作台的更多 Pro 功能", "装裱时可选仿古宣、洒金笺等纸张，使用册页、立轴、大标题和内置闲章。还能导出挂墙效果图，一次导出 2–9 张照片，或将印章单独存为 2048 像素的透明底 PNG。"],
         ["以后还会有新模板吗？", "我们计划在后续版本中陆续推出更多装裱模板。哪些款式可以免费导出、哪些需要 Pro，都能在模板库里查看。"]
       ]],
-      ["哪些模板可以免费按原样导出？", "在模板库选「免费」。中文有月窗、八角窗、横笺、素笺、毛边小笺。英文有 Moon Gate、Octagonal Window、Deckled Paper、Field Note、Postcard 和 Daybook。两个工作台有 21 款共用版式，合计 25 款。"],
+      ["哪些模板可以免费按原样导出？", "在模板库选「免费」。中文有月窗、八角窗、横笺、素笺、毛边小笺、祝笺。英文有 Moon Gate、Octagonal Window、Deckled Paper、Field Note、Postcard、Daybook 和 Greeting Card。两个工作台有 22 款共用版式，合计 26 款。"],
       ["试了 Pro 模板，可以保留原稿吗？", "可以。存好草稿后，也能另做一份免费副本。副本会换成免费版式，请先预览取景和文字。比如「四时」的 Pro 原款用四张照片合成一页，免费副本要选其中一张。原稿仍可继续编辑。"],
       ["买过 Pro，怎样恢复？", "使用购买时的 Apple 账号登录 App Store，在一方印的「设置」中点「恢复购买」。若已显示解锁，无需重复操作。恢复购买只恢复 Pro 权益，草稿、常用款和印章仍保存在原设备。"],
       ["加载不到价格或付款后没有解锁怎么办？", "请检查网络后重新加载价格。若 Apple 已扣款，请先尝试「恢复购买」，避免重复购买。商店暂时不可用时仍能使用免费功能。"]
@@ -160,9 +182,9 @@ export const tw = {
   lang: "zh-Hant", name: "一方印", switch: "繁體中文",
   nav: ["首頁", "技術支援", "隱私權政策"], privacy: "隱私權政策", menu: "選單", languages: "切換語言", skip: "跳至正文", top: "回到頂端",
   title: "一方印 Yifang · 在 iPhone 上刻姓名章，替照片落款",
-  desc: "用自己的中文名字刻一方篆書印章，或從 120 個雅號裡挑一個。替照片題字、鈐印、裝裱，把印章收進印匣，下次接著用。刻印在裝置上完成，無須註冊。",
+  desc: "用自己的中文名字刻一方篆書印章，或從 120 個雅號裡挑一個。替照片題字、鈐印、裝裱，也能用「祝箋」做一張中英雙語賀卡。刻印在裝置上完成，無須註冊。",
   helpTitle: "一方印技術支援 · 刻印、照片匯出與回復購買項目",
-  helpDesc: "瞭解如何用一方印刻姓名章、尋找草稿、匯出照片、將印章移轉到新 iPhone，以及如何回復一方印 Pro 購買項目。",
+  helpDesc: "瞭解如何刻姓名章、用照片寫祝箋、尋找草稿、免費匯出作品，以及如何移轉印章和回復一方印 Pro 購買項目。",
   privacyDesc: "瞭解一方印如何在 iPhone 上處理照片、題字和印章，草稿與備份存放在哪裡，以及如何刪除裝置上的資料或聯絡我們。",
   eyebrow: "姓名章與照片落款", heading: ["刻一方印，", "替生活落款。"],
   intro: "刻下自己的姓名，或從山水草木間挑一個雅號。今天蓋在窗前的一杯茶旁，明天落在遠行的照片上。",
@@ -175,6 +197,15 @@ export const tw = {
     ["清風", "雅號 · 朱文", "朱文篆書「清風」二字。"],
     ["聽松", "雅號 · 朱文", "朱文篆書「聽松」二字。"]
   ],
+  cards: {
+    nav: "祝箋", label: "祝箋", heading: ["把祝福，", "寫在照片上。"],
+    text: "挑一張你們都記得的照片。寫幾句心裡話，或從 18 則祝福語裡選一句，再蓋上自己的印。",
+    help: "如何寫一張祝箋", choose: "選擇祝箋範例",
+    gift: ["聖誕", "窗邊的禮物。樹下那一份，留給你。聖誕快樂。"],
+    midnight: ["元旦", "海灣上空的煙火。零點的煙花，想和你看。新年快樂。"],
+    reunion: ["團圓", "一桌熱餃子。新的一年，願家裡人都好。歲歲平安。"],
+    birthday: ["生日", "切好的草莓蛋糕。第一塊蛋糕，留給你。生日快樂。"]
+  },
   gallery: ["一方印，", "許多故事。"],
   story: "走過的竹徑，讀到一半的書，落款都是「沈若溪」。",
   invitation: "換上你的照片，便是另一番風景。",
@@ -188,7 +219,7 @@ export const tw = {
     book: ["藏書票", "橘貓枕著書睡著了，藏書票下方是沈若溪的署名與朱印。"]
   },
   features: "免費與 Pro", plans: "從第一方印開始", free: "免費版", pro: "一方印 Pro",
-  freeText: "刻一枚朱砂方印，做成印蛻卡，或替照片落款。印匣可存 3 方印，另可存 1 套常用款。中英文各 23 款都能試排，中文 5 款、英文 6 款可依原樣匯出，短邊 1080 像素。",
+  freeText: "刻一枚朱砂方印，做成印蛻卡，或替照片落款。印匣可存 3 方印，另可存 1 套常用款。中英文各 24 款都能試排，中文 6 款、英文 7 款可依原樣匯出，短邊 1080 像素。",
   proText: "一次購買，中英文共用，無須訂閱。印匣不限數量，可選更多印形和印色，儲存多套常用款。所有現有範本都能依原樣匯出，照片可選短邊 2160 像素的高畫質版本。",
   more: "查看權益詳情", ios: "適用於搭載 iOS 17 或以上版本的 iPhone",
   help: "技術支援", helpIntro: "找回草稿、儲存作品，或瞭解如何回復購買項目。",
@@ -196,6 +227,8 @@ export const tw = {
   mailText: "請簡述操作步驟、遇到的問題和預期結果，附上 iPhone 機型與 iOS 版本。請勿傳送密碼、付款資訊或私人照片。",
   topics: [
     ["照片與匯出", [
+      ["如何免費做一張祝箋？", "點選首頁的應景祝箋，或在範本庫選「祝箋」，換上自己的照片。點「精選祝福語」從 18 則裡挑一句，也可以自己題寫，試試中文題簽搭配英文內文。素頁、朱紅、松綠、黛藍四種紙色都免費。用朱砂方印或不蓋印，就能免費匯出短邊 1080 像素的 PNG。", "greeting"],
+      ["想用同一張照片寫祝福給另一個人，怎麼做？", "儲存或分享後點「再寫一張」，寫下新的祝福，再核對題簽和署名。上一張會留在草稿裡。"],
       ["怎樣保留合照裡的每一個人？", "打開「範本」，點「用我的照片試排」。選好照片後開啟「只看全圖」，就能篩選出保留完整畫面的款式。在一款的預覽中點「固定對照」，再打開另一款點「對照」。"],
       ["選了照片卻一直打不開，怎麼辦？", "先到系統「照片」中打開原圖，等它載入完成，尤其是只存放在 iCloud 的照片。回到一方印再選一次。等待時也可以取消匯入，繼續編輯原作。"],
       ["作品存不到相簿怎麼辦？", "在系統設定中允許一方印加入照片，檢查裝置可用空間後再試。也可以點「分享」，把 PNG 存到「檔案」。"],
@@ -210,12 +243,12 @@ export const tw = {
     ]],
     ["一方印 Pro", [
       ["免費版有哪些功能？Pro 多了什麼？", [
-        ["免費版", "可刻朱砂方印、製作印蛻卡、替照片落款，儲存 3 方印和 1 套常用款。中英文工作臺各有 23 款範本，都能試排、儲存草稿。中文 5 款、英文 6 款可免費依原樣匯出 PNG，短邊 1080 像素。"],
+        ["免費版", "可刻朱砂方印、製作印蛻卡、替照片落款，儲存 3 方印和 1 套常用款。中英文工作臺各有 24 款範本，都能試排、儲存草稿。中文 6 款、英文 7 款可免費依原樣匯出 PNG，短邊 1080 像素。"],
         ["一方印 Pro", "一次購買，中英文工作臺共用，無須訂閱。印匣不限數量，可刻圓印、橢圓印，選用更多印色，儲存多套常用款。所有現有範本都能依原樣匯出，英文掛軸可選兩種展示方式。高畫質匯出的短邊為 2160 像素。"],
         ["中文工作臺的其他 Pro 功能", "裝裱時可選仿古宣、灑金箋等紙張，使用冊頁、立軸、大標題和內建閒章。還能匯出掛牆效果圖，一次匯出 2–9 張照片，或將印章單獨存成 2048 像素的透明背景 PNG。"],
         ["以後還會有新範本嗎？", "我們計畫在後續版本中陸續推出更多裝裱範本。哪些款式可以免費匯出、哪些需要 Pro，都能在範本庫裡查看。"]
       ]],
-      ["哪些範本可以免費依原樣匯出？", "在範本庫選「免費」。中文有月窗、八角窗、橫箋、素箋、毛邊小箋。英文有 Moon Gate、Octagonal Window、Deckled Paper、Field Note、Postcard 和 Daybook。兩個工作臺有 21 款共用版型，合計 25 款。"],
+      ["哪些範本可以免費依原樣匯出？", "在範本庫選「免費」。中文有月窗、八角窗、橫箋、素箋、毛邊小箋、祝箋。英文有 Moon Gate、Octagonal Window、Deckled Paper、Field Note、Postcard、Daybook 和 Greeting Card。兩個工作臺有 22 款共用版型，合計 26 款。"],
       ["試用 Pro 範本後，可以保留原稿嗎？", "可以。儲存草稿後，也能另外製作一份免費副本。副本會套用免費版型，請先預覽取景和文字。例如「四時」的 Pro 原款將四張照片排成一頁，免費副本要選其中一張。原稿仍可繼續編輯。"],
       ["買過 Pro，怎樣回復？", "使用購買時的 Apple 帳號登入 App Store，在一方印的「設定」中點「回復購買項目」。若已顯示解鎖，無需重複操作。回復購買項目只回復 Pro 權益，草稿、常用款和印章仍儲存在原裝置。"],
       ["載入不到價格或付款後沒有解鎖怎麼辦？", "請檢查網路後重新載入價格。若 Apple 已扣款，請先嘗試「回復購買項目」，避免重複購買。商店暫時無法使用時仍能使用免費功能。"]

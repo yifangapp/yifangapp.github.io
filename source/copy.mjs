@@ -18,7 +18,8 @@ export const en = {
     ["Listening to the Pines", "Tīngsōng", "The art name 聽松 in red seal script."]
   ],
   cards: {
-    nav: "Cards", label: "Greeting cards", heading: ["A photo. A few words.", "Your seal."],
+    nav: "Cards", label: "Greeting cards",
+    feature: "Photo greeting cards", examples: "Explore four examples", heading: ["A photo. A few words.", "Your seal."],
     text: "Choose a photo that means something to you both. Pick one of 18 greetings or write your own. Try a Chinese heading with a message in English.",
     help: "How to make a card", choose: "Choose a greeting card to preview",
     gift: ["Christmas", "A gift by the tree. The one under the tree is yours. Merry Christmas."],
@@ -48,18 +49,18 @@ export const en = {
   topics: [
     ["Photos & prints", [
       ["How do I make a greeting card for free?", "Open the card on the home screen or choose Greeting Card in the template gallery. Pick a photo. Tap Choose a wish for 18 messages, or write your own. Try an English message under a Chinese heading. Plain, Red, Pine and Indigo are all free. Use a square seal in cinnabar or leave the seal off to export a PNG at 1080 px on the short side.", "greeting"],
-      ["Can I use the same photo for another card?", "After saving or sharing, tap Write another. Write a new message, then check the heading and signature before you send it. The first card stays in Drafts."],
-      ["How do I keep the whole photo in the frame?", "Open Browse templates → Try my photo. After choosing your photo, turn on Full photo. This shows layouts that keep the whole image. To compare layouts, tap Pin on one, open another and tap Compare."],
-      ["Why won’t my photo open?", "Open it in Photos and wait for the full image to load, especially if it’s stored in iCloud. Go back to Yifang and select it again. You can cancel a slow import and keep editing your current print."],
-      ["Why can’t I save to Photos?", "In iOS Settings, allow Yifang to add photos. Check that you have space, then try again. You can also choose Share and save the PNG to Files."],
-      ["Will the note on the back be shared?", "In the English studio, Front only is the default. Choose Front + back to export two separate images. Check both before sharing."],
+      ["Can I use the same photo for another card?", "After saving or sharing, tap Write another. Write a new message, then check the heading and signature before you send it. The first card stays in Drafts.", "another-card"],
+      ["How do I keep the whole photo in the frame?", "Open Browse templates → Try my photo. After choosing your photo, turn on Full photo. This shows layouts that keep the whole image. To compare layouts, tap Pin on one, open another and tap Compare.", "fit-photo"],
+      ["Why won’t my photo open?", "Open it in Photos and wait for the full image to load, especially if it’s stored in iCloud. Go back to Yifang and select it again. You can cancel a slow import and keep editing your current print.", "open-photo"],
+      ["Why can’t I save to Photos?", "In iOS Settings, allow Yifang to add photos. Check that you have space, then try again. You can also choose Share and save the PNG to Files.", "save-photo"],
+      ["Will the note on the back be shared?", "In the English studio, Front only is the default. Choose Front + back to export two separate images. Check both before sharing.", "back-note"],
       ["Where do the sample images come from?", "Some sample scenes and paper textures were created using artificial intelligence. Dates and places in the examples are illustrative. Yifang creates your seals, lettering and frames on your device.", "materials"]
     ]],
     ["Seals & drafts", [
-      ["How do I make a seal and use it again?", "Tap Create my seal. Use Chinese characters lets you enter a Chinese name. If a character is missing, try another or tell us which one. Choose by meaning offers art names with English explanations. After carving, sign a photo or make a seal card. Tap Use my seal on the home screen for your default seal. Open Create my seal to see the full collection."],
-      ["Can I make a seal without a Chinese keyboard?", "Choose Create my seal → Choose by meaning. Explore 120 art names by season, imagery and mood, or search in English or pinyin. Try zhulu for two possibilities, or Zhúlù for Dew on Bamboo. You choose the name yourself. Yifang does not transliterate English names."],
-      ["Where did my draft go?", "Open Drafts in the studio where you created it. Settings → On this device shows drafts from both studios. Keep the app installed while troubleshooting. Drafts live on this device."],
-      ["How do I take seals to a new iPhone?", "Before changing devices, open Settings → Seal backup and export the backup to a private location in Files. On the new device, choose Import from Files and select your seals. This unencrypted JSON file contains seal details only. Export finished prints separately."]
+      ["How do I make a seal and use it again?", "Tap Create my seal. Use Chinese characters lets you enter a Chinese name. If a character is missing, try another or tell us which one. Choose by meaning offers art names with English explanations. After carving, sign a photo or make a seal card. Tap Use my seal on the home screen for your default seal. Open Create my seal to see the full collection.", "make-seal"],
+      ["Can I make a seal without a Chinese keyboard?", "Choose Create my seal → Choose by meaning. Explore 120 art names by season, imagery and mood, or search in English or pinyin. Try zhulu for two possibilities, or Zhúlù for Dew on Bamboo. You choose the name yourself. Yifang does not transliterate English names.", "keyboard"],
+      ["Where did my draft go?", "Open Drafts in the studio where you created it. Settings → On this device shows drafts from both studios. Keep the app installed while troubleshooting. Drafts live on this device.", "drafts"],
+      ["How do I take seals to a new iPhone?", "Before changing devices, open Settings → Seal backup and export the backup to a private location in Files. On the new device, choose Import from Files and select your seals. This unencrypted JSON file contains seal details only. Export finished prints separately.", "transfer"]
     ]],
     ["Yifang Pro", [
       ["What’s free, and what does Pro add?", [
@@ -67,11 +68,11 @@ export const en = {
         ["Yifang Pro", "Pay once for both studios. There’s no subscription. Keep unlimited seals, carve round and oval seals, choose more inks and save multiple signature styles. Export every current template as shown, including both views of the hanging scroll. High-resolution exports are 2160 px on the short side."],
         ["More Pro tools in the Chinese studio", "Use extra papers, album pages, hanging scrolls, large titles and built-in motto seals. Export a framed wall view or a batch of 2–9 photos. You can also save a seal as a transparent 2048 px PNG to use in other apps."],
         ["More templates", "We plan to add more templates in future updates. Check the template gallery to see which designs you can export for free and which require Pro."]
-      ]],
-      ["Which layouts can I export for free?", "In the English studio, choose Moon Gate, Octagonal Window, Deckled Paper, Field Note, Postcard, Daybook or Greeting Card. The Chinese studio offers 月窗, 八角窗, 横笺, 素笺, 毛边小笺 and 祝笺. Look for the Free filter. The two studios share 22 designs, for 26 distinct layouts in all."],
-      ["Can I keep a draft if I use a Pro layout?", "Yes. You can save the draft, or export a copy using a free layout. Check the crop and wording in the copy first. Four Seasons uses four photos for the Pro print. Choose one photo for its free copy. Your original draft stays editable."],
-      ["How do I restore Pro?", "Sign in to the App Store with the Apple Account you used to buy Pro. In Yifang, open Settings and choose Restore Purchases. If Pro is already active, you’re all set. Restoring purchases does not transfer local drafts, styles or seals."],
-      ["What if the price or purchase is missing?", "Check your connection and retry loading the price. If Apple already charged you, try Restore Purchases before buying again. You can continue using the free tools while the store is unavailable."]
+      ], "compare-plans"],
+      ["Which layouts can I export for free?", "In the English studio, choose Moon Gate, Octagonal Window, Deckled Paper, Field Note, Postcard, Daybook or Greeting Card. The Chinese studio offers 月窗, 八角窗, 横笺, 素笺, 毛边小笺 and 祝笺. Look for the Free filter. The two studios share 22 designs, for 26 distinct layouts in all.", "free-prints"],
+      ["Can I keep a draft if I use a Pro layout?", "Yes. You can save the draft, or export a copy using a free layout. Check the crop and wording in the copy first. Four Seasons uses four photos for the Pro print. Choose one photo for its free copy. Your original draft stays editable.", "pro-drafts"],
+      ["How do I restore Pro?", "Sign in to the App Store with the Apple Account you used to buy Pro. In Yifang, open Settings and choose Restore Purchases. If Pro is already active, you’re all set. Restoring purchases does not transfer local drafts, styles or seals.", "restore"],
+      ["What if the price or purchase is missing?", "Check your connection and retry loading the price. If Apple already charged you, try Restore Purchases before buying again. You can continue using the free tools while the store is unavailable.", "price"]
     ]]
   ],
   restore: "Apple’s purchase help", refund: "Request a refund from Apple",
@@ -109,7 +110,7 @@ export const zh = {
   ],
   cards: {
     nav: "祝笺", label: "祝笺", heading: ["把祝福，", "写在照片上。"],
-    text: "挑一张你们都记得的照片。写几句心里话，或从 18 条祝福语里选一句，再盖上自己的印。",
+    text: ["挑一张你们都记得的照片。", "写几句心里话，或从 18 条祝福语里", "选一句，再盖上自己的印。"],
     help: "如何写一张祝笺", choose: "选择祝笺样片",
     gift: ["圣诞", "窗边的礼物。树下那一份，留给你。圣诞快乐。"],
     midnight: ["元旦", "海湾上空的烟花。零点的烟花，想和你看。新年快乐。"],
@@ -138,18 +139,18 @@ export const zh = {
   topics: [
     ["照片与导出", [
       ["怎样免费做一张祝笺？", "点首页的应景祝笺，或在模板库选「祝笺」，换上自己的照片。点「精选祝福语」从 18 条里挑一句，也可以自己题写，试试中文题签配英文正文。素页、朱红、松绿、黛蓝四种纸色都免费。用朱砂方印或不盖印，就能免费导出短边 1080 像素的 PNG。", "greeting"],
-      ["想用同一张照片给另一个人写祝福，怎么办？", "保存或分享后点「再写一张」，写下新的祝福，再核对题签和署名。上一张会留在草稿里。"],
-      ["怎样保留合照里的每一个人？", "打开「模板」，点「用我的照片试排」。选好照片后打开「只看全图」，就能筛出保留完整画面的款式。在一款的预览中点「固定对比」，再打开另一款点「对比」。"],
-      ["选了照片却一直打不开，怎么办？", "先到系统「照片」中打开原图，等它加载完成，尤其是只存放在 iCloud 的照片。回到一方印再选一次。等待时也可以取消导入，继续编辑原作。"],
-      ["作品存不到相册怎么办？", "在系统设置中允许一方印添加照片，检查设备可用空间后重试。也可以点「分享」，把 PNG 存到「文件」。"],
-      ["背面的短笺会一起分享吗？", "英文工作台默认只导出正面（Front only）。选择 Front + back 才会生成正反两张独立图片。分享前请核对所选图片。"],
+      ["想用同一张照片给另一个人写祝福，怎么办？", "保存或分享后点「再写一张」，写下新的祝福，再核对题签和署名。上一张会留在草稿里。", "another-card"],
+      ["怎样保留合照里的每一个人？", "打开「模板」，点「用我的照片试排」。选好照片后打开「只看全图」，就能筛出保留完整画面的款式。在一款的预览中点「固定对比」，再打开另一款点「对比」。", "fit-photo"],
+      ["选了照片却一直打不开，怎么办？", "先到系统「照片」中打开原图，等它加载完成，尤其是只存放在 iCloud 的照片。回到一方印再选一次。等待时也可以取消导入，继续编辑原作。", "open-photo"],
+      ["作品存不到相册怎么办？", "在系统设置中允许一方印添加照片，检查设备可用空间后重试。也可以点「分享」，把 PNG 存到「文件」。", "save-photo"],
+      ["背面的短笺会一起分享吗？", "英文工作台默认只导出正面（Front only）。选择 Front + back 才会生成正反两张独立图片。分享前请核对所选图片。", "back-note"],
       ["示例作品里的画面和纸纹从哪里来？", "部分示例场景与纸张纹理由人工智能生成，日期和地点仅作示意。你的印章、题字与装裱都在本机完成。", "materials"]
     ]],
     ["刻印与草稿", [
-      ["怎样刻印，下次怎么再用？", "点「刻一方印」，输入中文姓名或取雅号，选好章法后刻印。若有缺字，可换字或来信告诉我们缺少的单字。存入印匣后，首页点「选图落款」复用常用印。若有未完成的作品，点「新建」再选照片。英文界面可直接点 Create my seal 输入汉字或按含义选印。"],
-      ["不用中文键盘，能取雅号吗？", "可以。在英文工作台点 Create my seal → Choose by meaning。按季节、意象和心境从 120 个雅号中选，也可以输入英文或拼音搜索。输入 zhulu 会看到「竹爐」和「竹露」，输入 Zhúlù 就能找到「竹露」。雅号由你自己选，App 不会自动音译英文姓名。"],
-      ["以前的草稿在哪里？", "回到创作时使用的工作台，打开「草稿」。在「设置 → 本机存储与草稿」可查看中英文全部草稿。草稿保存在本机，排查时请保留 App。"],
-      ["换手机前，怎样带走印匣？", "在「设置 → 印匣备份」导出备份，存到「文件」里的安全位置。在新设备上从「文件」导入，勾选需要的印章。备份是未加密的 JSON 文件，只包含印匣相关信息。作品请另行导出。"]
+      ["怎样刻印，下次怎么再用？", "点「刻一方印」，输入中文姓名或取雅号，选好章法后刻印。若有缺字，可换字或来信告诉我们缺少的单字。存入印匣后，首页点「选图落款」复用常用印。若有未完成的作品，点「新建」再选照片。英文界面可直接点 Create my seal 输入汉字或按含义选印。", "make-seal"],
+      ["不用中文键盘，能取雅号吗？", "可以。在英文工作台点 Create my seal → Choose by meaning。按季节、意象和心境从 120 个雅号中选，也可以输入英文或拼音搜索。输入 zhulu 会看到「竹爐」和「竹露」，输入 Zhúlù 就能找到「竹露」。雅号由你自己选，App 不会自动音译英文姓名。", "keyboard"],
+      ["以前的草稿在哪里？", "回到创作时使用的工作台，打开「草稿」。在「设置 → 本机存储与草稿」可查看中英文全部草稿。草稿保存在本机，排查时请保留 App。", "drafts"],
+      ["换手机前，怎样带走印匣？", "在「设置 → 印匣备份」导出备份，存到「文件」里的安全位置。在新设备上从「文件」导入，勾选需要的印章。备份是未加密的 JSON 文件，只包含印匣相关信息。作品请另行导出。", "transfer"]
     ]],
     ["一方印 Pro", [
       ["免费版能做什么？Pro 多了什么？", [
@@ -157,11 +158,11 @@ export const zh = {
         ["一方印 Pro", "一次购买，中英文工作台共用，无需订阅。印匣不限数量，可刻圆印、椭圆印，选用更多印色，保存多套常用款。当前全部模板都能按原样导出，英文挂轴可选两种展示方式。高清导出的短边为 2160 像素。"],
         ["中文工作台的更多 Pro 功能", "装裱时可选仿古宣、洒金笺等纸张，使用册页、立轴、大标题和内置闲章。还能导出挂墙效果图，一次导出 2–9 张照片，或将印章单独存为 2048 像素的透明底 PNG。"],
         ["以后还会有新模板吗？", "我们计划在后续版本中陆续推出更多装裱模板。哪些款式可以免费导出、哪些需要 Pro，都能在模板库里查看。"]
-      ]],
-      ["哪些模板可以免费按原样导出？", "在模板库选「免费」。中文有月窗、八角窗、横笺、素笺、毛边小笺、祝笺。英文有 Moon Gate、Octagonal Window、Deckled Paper、Field Note、Postcard、Daybook 和 Greeting Card。两个工作台有 22 款共用版式，合计 26 款。"],
-      ["试了 Pro 模板，可以保留原稿吗？", "可以。存好草稿后，也能另做一份免费副本。副本会换成免费版式，请先预览取景和文字。比如「四时」的 Pro 原款用四张照片合成一页，免费副本要选其中一张。原稿仍可继续编辑。"],
-      ["买过 Pro，怎样恢复？", "使用购买时的 Apple 账号登录 App Store，在一方印的「设置」中点「恢复购买」。若已显示解锁，无需重复操作。恢复购买只恢复 Pro 权益，草稿、常用款和印章仍保存在原设备。"],
-      ["加载不到价格或付款后没有解锁怎么办？", "请检查网络后重新加载价格。若 Apple 已扣款，请先尝试「恢复购买」，避免重复购买。商店暂时不可用时仍能使用免费功能。"]
+      ], "compare-plans"],
+      ["哪些模板可以免费按原样导出？", "在模板库选「免费」。中文有月窗、八角窗、横笺、素笺、毛边小笺、祝笺。英文有 Moon Gate、Octagonal Window、Deckled Paper、Field Note、Postcard、Daybook 和 Greeting Card。两个工作台有 22 款共用版式，合计 26 款。", "free-prints"],
+      ["试了 Pro 模板，可以保留原稿吗？", "可以。存好草稿后，也能另做一份免费副本。副本会换成免费版式，请先预览取景和文字。比如「四时」的 Pro 原款用四张照片合成一页，免费副本要选其中一张。原稿仍可继续编辑。", "pro-drafts"],
+      ["买过 Pro，怎样恢复？", "使用购买时的 Apple 账号登录 App Store，在一方印的「设置」中点「恢复购买」。若已显示解锁，无需重复操作。恢复购买只恢复 Pro 权益，草稿、常用款和印章仍保存在原设备。", "restore"],
+      ["加载不到价格或付款后没有解锁怎么办？", "请检查网络后重新加载价格。若 Apple 已扣款，请先尝试「恢复购买」，避免重复购买。商店暂时不可用时仍能使用免费功能。", "price"]
     ]]
   ],
   restore: "Apple 购买帮助", refund: "向 Apple 申请退款",
@@ -199,7 +200,7 @@ export const tw = {
   ],
   cards: {
     nav: "祝箋", label: "祝箋", heading: ["把祝福，", "寫在照片上。"],
-    text: "挑一張你們都記得的照片。寫幾句心裡話，或從 18 則祝福語裡選一句，再蓋上自己的印。",
+    text: ["挑一張你們都記得的照片。", "寫幾句心裡話，或從 18 則祝福語裡", "選一句，再蓋上自己的印。"],
     help: "如何寫一張祝箋", choose: "選擇祝箋範例",
     gift: ["聖誕", "窗邊的禮物。樹下那一份，留給你。聖誕快樂。"],
     midnight: ["元旦", "海灣上空的煙火。零點的煙花，想和你看。新年快樂。"],
@@ -228,18 +229,18 @@ export const tw = {
   topics: [
     ["照片與匯出", [
       ["如何免費做一張祝箋？", "點選首頁的應景祝箋，或在範本庫選「祝箋」，換上自己的照片。點「精選祝福語」從 18 則裡挑一句，也可以自己題寫，試試中文題簽搭配英文內文。素頁、朱紅、松綠、黛藍四種紙色都免費。用朱砂方印或不蓋印，就能免費匯出短邊 1080 像素的 PNG。", "greeting"],
-      ["想用同一張照片寫祝福給另一個人，怎麼做？", "儲存或分享後點「再寫一張」，寫下新的祝福，再核對題簽和署名。上一張會留在草稿裡。"],
-      ["怎樣保留合照裡的每一個人？", "打開「範本」，點「用我的照片試排」。選好照片後開啟「只看全圖」，就能篩選出保留完整畫面的款式。在一款的預覽中點「固定對照」，再打開另一款點「對照」。"],
-      ["選了照片卻一直打不開，怎麼辦？", "先到系統「照片」中打開原圖，等它載入完成，尤其是只存放在 iCloud 的照片。回到一方印再選一次。等待時也可以取消匯入，繼續編輯原作。"],
-      ["作品存不到相簿怎麼辦？", "在系統設定中允許一方印加入照片，檢查裝置可用空間後再試。也可以點「分享」，把 PNG 存到「檔案」。"],
-      ["背面的短箋會一起分享嗎？", "英文工作臺預設只匯出正面（Front only）。選擇 Front + back 才會產生正反兩張獨立圖片。分享前請核對所選圖片。"],
+      ["想用同一張照片寫祝福給另一個人，怎麼做？", "儲存或分享後點「再寫一張」，寫下新的祝福，再核對題簽和署名。上一張會留在草稿裡。", "another-card"],
+      ["怎樣保留合照裡的每一個人？", "打開「範本」，點「用我的照片試排」。選好照片後開啟「只看全圖」，就能篩選出保留完整畫面的款式。在一款的預覽中點「固定對照」，再打開另一款點「對照」。", "fit-photo"],
+      ["選了照片卻一直打不開，怎麼辦？", "先到系統「照片」中打開原圖，等它載入完成，尤其是只存放在 iCloud 的照片。回到一方印再選一次。等待時也可以取消匯入，繼續編輯原作。", "open-photo"],
+      ["作品存不到相簿怎麼辦？", "在系統設定中允許一方印加入照片，檢查裝置可用空間後再試。也可以點「分享」，把 PNG 存到「檔案」。", "save-photo"],
+      ["背面的短箋會一起分享嗎？", "英文工作臺預設只匯出正面（Front only）。選擇 Front + back 才會產生正反兩張獨立圖片。分享前請核對所選圖片。", "back-note"],
       ["範例作品裡的畫面與紙紋從哪裡來？", "部分範例場景與紙張紋理由人工智慧生成，日期與地點僅供示意。你的印章、題字與裝裱都在本機完成。", "materials"]
     ]],
     ["刻印與草稿", [
-      ["怎樣刻印，下次怎麼再用？", "點「刻一方印」，輸入中文姓名或取雅號，選好章法後刻印。若有缺字，可換字或來信告訴我們缺少的單字。存入印匣後，首頁點「選圖落款」重複使用常用印。若有未完成的作品，點「新建」再選照片。英文介面可直接點 Create my seal 輸入漢字或依含義選印。"],
-      ["不用中文鍵盤，也能取雅號嗎？", "可以。在英文工作臺點 Create my seal → Choose by meaning。依季節、意象和心境從 120 個雅號中挑選，也可以輸入英文或拼音搜尋。輸入 zhulu 會看到「竹爐」和「竹露」，輸入 Zhúlù 就能找到「竹露」。雅號由你自己選，App 不會自動音譯英文姓名。"],
-      ["以前的草稿在哪裡？", "回到創作時使用的工作臺，打開「草稿」。在「設定 → 儲存空間與草稿」可查看中英文全部草稿。草稿儲存在本機，排查時請保留 App。"],
-      ["換手機前，怎樣帶走印匣？", "在「設定 → 印匣備份」匯出備份，存到「檔案」裡的安全位置。在新裝置上從「檔案」匯入，勾選需要的印章。備份是未加密的 JSON 檔案，只包含印匣相關資訊。作品請另行匯出。"]
+      ["怎樣刻印，下次怎麼再用？", "點「刻一方印」，輸入中文姓名或取雅號，選好章法後刻印。若有缺字，可換字或來信告訴我們缺少的單字。存入印匣後，首頁點「選圖落款」重複使用常用印。若有未完成的作品，點「新建」再選照片。英文介面可直接點 Create my seal 輸入漢字或依含義選印。", "make-seal"],
+      ["不用中文鍵盤，也能取雅號嗎？", "可以。在英文工作臺點 Create my seal → Choose by meaning。依季節、意象和心境從 120 個雅號中挑選，也可以輸入英文或拼音搜尋。輸入 zhulu 會看到「竹爐」和「竹露」，輸入 Zhúlù 就能找到「竹露」。雅號由你自己選，App 不會自動音譯英文姓名。", "keyboard"],
+      ["以前的草稿在哪裡？", "回到創作時使用的工作臺，打開「草稿」。在「設定 → 儲存空間與草稿」可查看中英文全部草稿。草稿儲存在本機，排查時請保留 App。", "drafts"],
+      ["換手機前，怎樣帶走印匣？", "在「設定 → 印匣備份」匯出備份，存到「檔案」裡的安全位置。在新裝置上從「檔案」匯入，勾選需要的印章。備份是未加密的 JSON 檔案，只包含印匣相關資訊。作品請另行匯出。", "transfer"]
     ]],
     ["一方印 Pro", [
       ["免費版有哪些功能？Pro 多了什麼？", [
@@ -247,11 +248,11 @@ export const tw = {
         ["一方印 Pro", "一次購買，中英文工作臺共用，無須訂閱。印匣不限數量，可刻圓印、橢圓印，選用更多印色，儲存多套常用款。所有現有範本都能依原樣匯出，英文掛軸可選兩種展示方式。高畫質匯出的短邊為 2160 像素。"],
         ["中文工作臺的其他 Pro 功能", "裝裱時可選仿古宣、灑金箋等紙張，使用冊頁、立軸、大標題和內建閒章。還能匯出掛牆效果圖，一次匯出 2–9 張照片，或將印章單獨存成 2048 像素的透明背景 PNG。"],
         ["以後還會有新範本嗎？", "我們計畫在後續版本中陸續推出更多裝裱範本。哪些款式可以免費匯出、哪些需要 Pro，都能在範本庫裡查看。"]
-      ]],
-      ["哪些範本可以免費依原樣匯出？", "在範本庫選「免費」。中文有月窗、八角窗、橫箋、素箋、毛邊小箋、祝箋。英文有 Moon Gate、Octagonal Window、Deckled Paper、Field Note、Postcard、Daybook 和 Greeting Card。兩個工作臺有 22 款共用版型，合計 26 款。"],
-      ["試用 Pro 範本後，可以保留原稿嗎？", "可以。儲存草稿後，也能另外製作一份免費副本。副本會套用免費版型，請先預覽取景和文字。例如「四時」的 Pro 原款將四張照片排成一頁，免費副本要選其中一張。原稿仍可繼續編輯。"],
-      ["買過 Pro，怎樣回復？", "使用購買時的 Apple 帳號登入 App Store，在一方印的「設定」中點「回復購買項目」。若已顯示解鎖，無需重複操作。回復購買項目只回復 Pro 權益，草稿、常用款和印章仍儲存在原裝置。"],
-      ["載入不到價格或付款後沒有解鎖怎麼辦？", "請檢查網路後重新載入價格。若 Apple 已扣款，請先嘗試「回復購買項目」，避免重複購買。商店暫時無法使用時仍能使用免費功能。"]
+      ], "compare-plans"],
+      ["哪些範本可以免費依原樣匯出？", "在範本庫選「免費」。中文有月窗、八角窗、橫箋、素箋、毛邊小箋、祝箋。英文有 Moon Gate、Octagonal Window、Deckled Paper、Field Note、Postcard、Daybook 和 Greeting Card。兩個工作臺有 22 款共用版型，合計 26 款。", "free-prints"],
+      ["試用 Pro 範本後，可以保留原稿嗎？", "可以。儲存草稿後，也能另外製作一份免費副本。副本會套用免費版型，請先預覽取景和文字。例如「四時」的 Pro 原款將四張照片排成一頁，免費副本要選其中一張。原稿仍可繼續編輯。", "pro-drafts"],
+      ["買過 Pro，怎樣回復？", "使用購買時的 Apple 帳號登入 App Store，在一方印的「設定」中點「回復購買項目」。若已顯示解鎖，無需重複操作。回復購買項目只回復 Pro 權益，草稿、常用款和印章仍儲存在原裝置。", "restore"],
+      ["載入不到價格或付款後沒有解鎖怎麼辦？", "請檢查網路後重新載入價格。若 Apple 已扣款，請先嘗試「回復購買項目」，避免重複購買。商店暫時無法使用時仍能使用免費功能。", "price"]
     ]]
   ],
   restore: "Apple 購買支援", refund: "向 Apple 申請退款",

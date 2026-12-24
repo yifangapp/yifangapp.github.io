@@ -93,12 +93,16 @@ function check(file) {
   }
   for (const [image] of html.matchAll(/<img [^>]+>/g)) {
     // Thumbnails repeat the adjacent button labels and full print descriptions.
-    const decorative = image.includes('assets/icon.png') || image.includes('class="card-thumb"');
+    const decorative = image.includes('assets/icon.png') || /class="card-(thumb|mini)"/.test(image);
     assert.match(image, decorative ? /alt=""/ : /alt="[^"]+"/, file);
   }
   for (const [, path] of html.matchAll(/<(?:img|script) [^>]*?src="([^"]+)"/g)) {
     assert.equal(new URL(path, base + file).origin, new URL(base).origin);
   }
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length, file + ' · duplicate fragment');
+  assert.match(html, /class="cards-link" href="[^"]*#greetings"/, file);
+  assert.doesNotMatch(html, /preview\.(css|js)|~section~/, file);
   assert.doesNotMatch(html, /undefined|yifangyin\.github\.io/);
   return html;
 }
@@ -109,6 +113,11 @@ for (const [dir, language] of Object.entries(locales)) {
     assert.ok(html.includes('<html lang="' + language + '">'), file);
     const canonical = base + (dir === 'en/' ? '' : dir) + (page === 'index.html' ? '' : page);
     checkSearch(html, file, language, canonical);
+    assert.equal(html.includes('<span class="long-label">Greeting cards</span><span class="short-label">Cards</span>'), language === 'en', file);
+    const featured = language === 'en' && page === 'index.html';
+    assert.equal(html.includes('class="feature-link" href="#greetings"'), featured, file);
+    assert.equal((html.match(/class="card-mini"/g) || []).length, featured ? 2 : 0, file);
+    if (featured) assert.match(html, /Photo greeting cards<\/span><small>Explore four examples/, file);
     resource(html.match(/property="og:image" content="([^"]+)"/)[1], file);
     assert.doesNotMatch(html, /coming soon|即将登陆|即將登陸/i);
     assert.equal(html.includes('name="apple-itunes-app"'), page === 'index.html', file);
@@ -137,6 +146,7 @@ for (const [dir, language] of Object.entries(locales)) {
       const keys = ['gift','midnight','reunion','birthday'];
       assert.deepEqual([...cards.matchAll(/aria-controls="print-([^"]+)"/g)].map(m => m[1]), keys, file);
       for (const key of keys) {
+        assert.ok(cards.includes(`id="greetings-${key}"`), file);
         const name = key + '-' + language + '.webp';
         assert.ok(cards.includes(`id="print-${key}" src="${dir ? '../' : ''}assets/prints/${name}"`), file);
         assert.equal(cards.split(name).length, 3, file);
@@ -167,6 +177,9 @@ for (const [dir, language] of Object.entries(locales)) {
       assert.ok(html.includes('mailto:yifangyin.support@proton.me'));
       if (page === 'support.html') {
         assert.equal(html.match(/class="faq"/g)?.length,16);
+        const ids = [...html.matchAll(/<details class="faq" id="([^"]+)"/g)].map(m => m[1]);
+        assert.deepEqual(ids, ['greeting','another-card','fit-photo','open-photo','save-photo','back-note','materials',
+          'make-seal','keyboard','drafts','transfer','compare-plans','free-prints','pro-drafts','restore','price'], file);
         const guide = html.match(/<details class="faq" id="greeting">([\s\S]*?)<\/details>/)?.[1];
         assert.ok(guide?.includes(greeting[language]) && guide.includes('18') && guide.includes('1080'), file);
         assert.match(html, /Write another|再写一张|再寫一張/, file);

@@ -52,14 +52,14 @@
 <meta property="og:image:height" content="630">
 <link rel="icon" href="../assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=8">
-<script defer src="../assets/site.js?v=7"></script>
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<script defer src="../assets/site.js?v=8"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳至正文</a>
 <header class="wrap mast">
   <a class="wordmark" href="../zh-hant/"><img src="../assets/icon.png" alt="" width="42" height="42">一方印</a>
-  <nav aria-label="選單"><a href="../zh-hant/" aria-current="page">首頁</a><a href="#greetings">祝箋</a>
+  <nav aria-label="選單"><a href="../zh-hant/" aria-current="page">首頁</a><a class="cards-link" href="#greetings">祝箋</a>
 <a href="../zh-hant/support.html">技術支援</a>
 <a href="../zh-hant/privacy.html">隱私權政策</a></nav>
   <details class="languages">
@@ -82,7 +82,7 @@
         </div>
         <p class="release"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.4" y="2" width="13.2" height="20" rx="3"/><path d="M11 18.6h2"/></svg>iPhone · iOS 17+ · 免費下載，可選購 Pro</p>
       </div>
-      <figure class="exhibit">
+      <figure class="exhibit" id="featured">
         <div class="stack"><img src="../assets/prints/winter.webp" fetchpriority="high" alt="雪窗前一盞熱茶，配手寫節氣名與沈若溪的姓名章。" width="768" height="1024"></div>
         <figcaption><span class="caption">大雪</span><small class="access">中文 · Pro 原樣匯出</small></figcaption>
       </figure>
@@ -94,7 +94,7 @@
       <p>「沈若溪」是姓名，「清風」和「聽松」是雅號。從 120 個雅號裡挑一個合心意的，再試試朱文與白文。刻印在本機完成，無須註冊。</p>
       <a class="inklink" href="#gallery">看它落在照片上 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
     </div>
-    <div class="marks">
+    <div class="marks" id="seal-prints">
       <figure><img src="../assets/prints/seal-owner.webp" width="216" height="216" loading="lazy" alt="朱紅方印，白文篆刻「沈若溪印」。"><figcaption>沈若溪<small>姓名章 · 白文</small></figcaption></figure>
 <figure><img src="../assets/prints/seal-breeze.webp" width="216" height="216" loading="lazy" alt="朱文篆書「清風」二字。"><figcaption>清風<small>雅號 · 朱文</small></figcaption></figure>
 <figure><img src="../assets/prints/seal-pines.webp" width="216" height="216" loading="lazy" alt="朱文篆書「聽松」二字。"><figcaption>聽松<small>雅號 · 朱文</small></figcaption></figure>
@@ -104,7 +104,7 @@
     <div class="wrap">
       <h2>一方印， <em>許多故事。</em></h2>
       <p class="story">走過的竹徑，讀到一半的書，落款都是「沈若溪」。</p>
-      <div class="editions">
+      <div class="editions" id="editions">
         <figure>
           <div class="mat">
             <img src="../assets/prints/moon-zh-Hant.webp" loading="lazy" alt="林間石階隱入圓窗，右下題字「竹徑聽雨」，鈐沈若溪印。" width="648" height="864">
@@ -122,11 +122,15 @@
     </div>
   </section>
   <section id="greetings" aria-labelledby="greeting-title">
+    <span id="greetings-gift" class="card-marker" aria-hidden="true"></span>
+<span id="greetings-midnight" class="card-marker" aria-hidden="true"></span>
+<span id="greetings-reunion" class="card-marker" aria-hidden="true"></span>
+<span id="greetings-birthday" class="card-marker" aria-hidden="true"></span>
     <div class="wrap greetings">
       <div class="greeting-copy">
         <p class="kicker">祝箋 · 免費匯出</p>
         <h2 id="greeting-title">把祝福，<em>寫在照片上。</em></h2>
-        <p>挑一張你們都記得的照片。寫幾句心裡話，或從 18 則祝福語裡選一句，再蓋上自己的印。</p>
+        <p>挑一張你們都記得的照片。<br class="phone-break">寫幾句心裡話，或從 18 則祝福語裡<br class="phone-break">選一句，再蓋上自己的印。</p>
       </div>
       <div class="card-prints" aria-live="polite" aria-atomic="true">
         <img id="print-gift" src="../assets/prints/gift-zh-Hant.webp" width="864" height="880" loading="lazy" alt="窗邊的禮物。樹下那一份，留給你。聖誕快樂。">

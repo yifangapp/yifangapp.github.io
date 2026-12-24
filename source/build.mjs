@@ -19,6 +19,7 @@ const icons = {
   copy:'<rect x="8" y="8" height="13" width="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
 };
 const icon = key => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg>`;
+const envelope = '<svg aria-hidden="true" width="21" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="1.7" y="2.5" width="20.6" height="15.2" rx="1.7"/><path d="m2.9 4 9.1 6.7L21.1 4M2.8 16.8l6.3-6.2M21.2 16.8l-6.3-6.2"/><circle cx="12" cy="10.7" r="2.55" fill="currentColor" stroke="none"/></svg>';
 const link = (url, text) => `<a class="inklink" href="${url}">${text} ${icon('ext')}</a>`;
 const mail = `<a class="mail" href="mailto:${email}">${email}</a>`;
 const join = (arr, render) => arr.map(render).join('\n');
@@ -65,6 +66,10 @@ function pageHTML(c, directory, page) {
     <summary aria-label="${c.languages} · ${c.switch}">${icon('globe')}${c.switch}${icon('more')}</summary>
     <div>${join(locales, ([loc, dir]) => `<a href="${href(pageNo < 0 ? 'index.html' : page, dir)}" lang="${loc.lang}" hreflang="${loc.lang}"${loc === c ? ' aria-current="true"' : ''}>${loc.switch}${loc === c ? icon('check') : ''}</a>`)}</div>
   </details>`;
+  const cardsUrl = (pageNo === 0 ? '' : href('index.html')) + '#greetings';
+  const cardsNav = c === en
+    ? `${envelope}<span class="long-label">${c.cards.label}</span><span class="short-label">${c.cards.nav}</span>`
+    : c.cards.nav;
   const body = pageNo === 0 ? overview(c, root, href('support.html')) : pageNo > 0 ? reading(c, root, pageNo === 1) :
       `<main class="wrap absent" id="main"><span class="kicker">404</span><h1>${c.missing}</h1><a class="primary" href="/">${icon('left')} ${c.home}</a></main>`;
   return `<!doctype html>
@@ -88,15 +93,15 @@ ${join(locales, ([loc, dir]) => `<link rel="alternate" hreflang="${loc.lang}" hr
 <meta property="og:image:height" content="630">`}
 <link rel="icon" href="${root}assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/icon.png">
-<link rel="stylesheet" href="${root}assets/style.css?v=8">
-<script defer src="${root}assets/site.js?v=7"></script>
+<link rel="stylesheet" href="${root}assets/style.css?v=9">
+<script defer src="${root}assets/site.js?v=8"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">${c.skip}</a>
 <header class="wrap mast">
   ${logo}
   <nav aria-label="${c.menu}">${join(pages,(p,i) => `<a href="${href(p)}"${pageNo === i ? ' aria-current="page"' : ''}>${c.nav[i]}</a>` +
-    (i === 0 ? `<a href="${pageNo === 0 ? '' : href('index.html')}#greetings">${c.cards.nav}</a>` : ''))}</nav>
+    (i === 0 ? `<a class="cards-link" href="${cardsUrl}">${cardsNav}</a>` : ''))}</nav>
   ${language}
 </header>
 ${body}
@@ -119,11 +124,12 @@ function greetings(c, art, supportUrl) {
   const occasions = ['gift', 'midnight', 'reunion', 'birthday'];
   const src = key => `${art}${key}-${c.lang}.webp`;
   return `<section id="greetings" aria-labelledby="greeting-title">
+    ${join(occasions, key => `<span id="greetings-${key}" class="card-marker" aria-hidden="true"></span>`)}
     <div class="wrap greetings">
       <div class="greeting-copy">
         <p class="kicker">${cards.label} · ${c.exportLabels[0]}</p>
         <h2 id="greeting-title">${cards.heading[0]}${c === en ? ' ' : ''}<em>${cards.heading[1]}</em></h2>
-        <p>${cards.text}</p>
+        <p>${Array.isArray(cards.text) ? cards.text.join('<br class="phone-break">') : cards.text}</p>
       </div>
       <div class="card-prints" aria-live="polite" aria-atomic="true">
         ${join(occasions, key => `<img id="print-${key}" src="${src(key)}" width="864" height="${key === 'birthday' ? 1080 : 880}" loading="lazy" alt="${cards[key][1]}">`)}
@@ -134,6 +140,14 @@ function greetings(c, art, supportUrl) {
       <a class="inklink" href="${supportUrl}#greeting">${cards.help} ${icon('right')}</a>
     </div>
   </section>`;
+}
+
+function cardFeature(art) {
+  return `<a class="feature-link" href="#greetings">
+  <span class="postcards" aria-hidden="true"><img class="card-mini" width="54" height="55" src="${art}reunion-en.webp" alt=""><img class="card-mini" width="54" height="55" src="${art}gift-en.webp" alt=""></span>
+  <span class="prompt"><span>${en.cards.feature}</span><small>${en.cards.examples}</small></span>
+  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="18" cy="18" r="17.3" opacity=".48"/><path d="M18 10.8v14.4m-6.2-6.3 6.2 6.3 6.2-6.3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>`;
 }
 
 function overview(c, root, supportUrl) {
@@ -161,8 +175,9 @@ function overview(c, root, supportUrl) {
           <a class="inklink" href="#seals">${c.cta} ${icon('down')}</a>
         </div>
         <p class="release">${icon('mobile')}${c.availability}</p>
+        ${c === en ? cardFeature(art) : ''}
       </div>
-      <figure class="exhibit">
+      <figure class="exhibit" id="featured">
         <div class="stack">${image(first,768,first === 'field' ? 960 : 1024)}</div>
         ${caption(first)}
       </figure>
@@ -174,7 +189,7 @@ function overview(c, root, supportUrl) {
       <p>${c.sealText}</p>
       <a class="inklink" href="#gallery">${c.viewPrints} ${icon('down')}</a>
     </div>
-    <div class="marks">
+    <div class="marks" id="seal-prints">
       ${join(['owner','breeze','pines'], (key,i) => `<figure><img src="${art}seal-${key}.webp" width="216" height="216" loading="lazy" alt="${c.stamps[i][2]}"><figcaption>${c.stamps[i][0]}<small>${c.stamps[i][1]}</small></figcaption></figure>`)}
     </div>
   </section>
@@ -182,7 +197,7 @@ function overview(c, root, supportUrl) {
     <div class="wrap">
       <h2>${c.gallery[0]} <em>${c.gallery[1]}</em></h2>
       <p class="story">${c.story}</p>
-      <div class="editions">
+      <div class="editions" id="editions">
         <figure>
           <div class="mat">
             ${image('moon',648,864)}
@@ -235,7 +250,7 @@ function reading(c, root, support) {
     : `<p>${content}</p>`;
   const topic = (group,i) => `<section id="${ids[i]}">
         <h2>${group[0]}</h2>
-        ${join(group[1], ([q,a,id])=>`<details class="faq"${id ? ` id="${id}"` : ''}><summary>${q}</summary>${answer(a)}</details>`)}
+        ${join(group[1], ([q,a,id])=>`<details class="faq" id="${id}"><summary>${q}</summary>${answer(a)}</details>`)}
         ${i===2 ? `<div class="links">${link('https://support.apple.com/108096',c.restore)} ${link('https://support.apple.com/118223',c.refund)}</div>` : ''}
       </section>`;
   const policy = (group,i) => `<section id="${ids[i]}">

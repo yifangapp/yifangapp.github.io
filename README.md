@@ -45,6 +45,14 @@ The `#greetings` section uses four localized 864 px wide WebP previews rendered 
 
 Version 1.0.1 has 24 layouts per studio, including 22 shared designs and 26 distinct layouts. Six Chinese layouts and seven English layouts have free standard export. Before changing these counts or the free export lists, verify them against the app catalog. Keep the JSON-LD software version in sync with the public release. Run the route checks again after regenerating the site.
 
+## Language switching and greeting card links
+
+On English homepages the envelope link and the two-print preview jump to `#greetings`. The navigation label shortens to “Cards” on narrow screens. Test both the root and the legacy `/en/` address. Share a specific example using `#greetings-gift`, `#greetings-midnight`, `#greetings-reunion` or `#greetings-birthday`. A direct link takes precedence over the seasonal default.
+
+Use the same question IDs across all translations in `source/copy.mjs`. The language switcher carries the current section, reading offset, selected print and expanded questions in a temporary URL fragment. After the translated page loads, only a readable anchor remains. There is no cookie or browser storage. With scripts disabled, language links still open the corresponding page and all prints are visible.
+
+After changes, switch from Simplified Chinese to English to Traditional Chinese on a partially scrolled card and in an open support answer. Check the result with keyboard navigation and on narrow screens. Reload a shared link to confirm that the same card is selected.
+
 ## Credits
 
 Digital prints, sample images, paper, app icon and seal impressions come from Yifang. Some sample scenes and textures are AI-generated. The site serves Latin subsets of [Newsreader](https://github.com/productiontype/Newsreader) and [DM Sans](https://github.com/googlefonts/dm-fonts) locally under the SIL Open Font License. See the [Newsreader license](assets/fonts/newsreader-OFL.txt) and [DM Sans license](assets/fonts/dmsans-OFL.txt).
